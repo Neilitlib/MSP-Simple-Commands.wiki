@@ -8,7 +8,7 @@
 * Check Status: `DISM.exe /Online /Get-CapabilityInfo /CapabilityName:Rsat.ActiveDirectory.DS-LDS.Tools~~~~0.0.1.0` 
 
 ## Adobe  
-### PS  
+> PS  
 
 `$folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; Invoke-WebRequest -Uri ftp://ftp.adobe.com/pub/adobe/reader/win/AcrobatDC/2001320064/AcroRdrDC2001320064_en_US.exe -OutFile C:\apps\AcroRdrDC2001320064_en_US.exe; Start-Process -FilePath "C:\apps\AcroRdrDC2001320064_en_US.exe" -ArgumentList "--silent --install"  `
 
