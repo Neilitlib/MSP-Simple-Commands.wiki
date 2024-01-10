@@ -7,10 +7,9 @@ I'm Neil, your IT Librarian.
 * For use on any Powershell & Command Line capable Vendor-Ware in your MSP.
 * Learn how to manage the environment, not the Vendor-Ware, so you can work Any-Ware! _*ba-dum-ching*_
 
-* _Use this codebase at your own risk & start small with any testing._
-* _Use the Windows Sandbox feature (google this) if you lack a Lab Environment._
+## _Use this codebase at your own risk & start small with any testing._
+## _Use the Windows Sandbox feature (google this) if you lack a Lab Environment._
 
-* **Remember:**
-> Never break more PCs than you are capable of fixing in a single day.
+## _**Remember:** Never break more PCs than you are capable of fixing in a single day._
 
 
