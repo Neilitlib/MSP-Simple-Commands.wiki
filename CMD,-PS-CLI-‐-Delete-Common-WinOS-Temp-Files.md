@@ -1,3 +1,5 @@
+* Both of these commands do the same thing but can be run in either PS or CLI
+
 ### PS
 `Remove-Item -recurse -force "C:\Windows\Prefetch\*"; Remove-Item -recurse -force "C:\Windows\Temp\*"; Remove-Item -recurse -force "C:\Windows\Logs\CBS\*"; Remove-Item -recurse -force "C:\Users\*\AppData\Roaming\Microsoft\Windows\Recent Items\*"`
 
