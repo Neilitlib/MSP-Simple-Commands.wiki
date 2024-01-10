@@ -2,11 +2,11 @@
 * Doesn't sign users out of their websites
 
 # Chrome:
-## CLI
+> CLI
 `powershell.exe -command "start-process powershell.exe -verb runas -argumentlist \"-executionpolicy bypass -noexit -command Remove-Item -path "'C:\Users\*\AppData\Local\Google\Chrome\User Data\Default\Cache\*'" -Recurse -Force -EA SilentlyContinue -Verbose""`
 
 # Edge:
-## CLI
+> CLI
 `powershell.exe -command "start-process powershell.exe -verb runas -argumentlist \"-executionpolicy bypass -noexit -command Remove-Item -path "'C:\Users\*\AppData\Local\Microsoft\Edge\User Data\Default\Cache\*'" -Recurse -Force -EA SilentlyContinue -Verbose""`
 
 ***
