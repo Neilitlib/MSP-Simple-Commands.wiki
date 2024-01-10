@@ -1,14 +1,16 @@
-* Clears up disk space
+* Clears up disk space by deleting the browser cache for all users on a PC
 * Doesn't sign users out of their websites
 
 # Chrome:
+## CLI
 `powershell.exe -command "start-process powershell.exe -verb runas -argumentlist \"-executionpolicy bypass -noexit -command Remove-Item -path "'C:\Users\*\AppData\Local\Google\Chrome\User Data\Default\Cache\*'" -Recurse -Force -EA SilentlyContinue -Verbose""`
 
 # Edge:
+## CLI
 `powershell.exe -command "start-process powershell.exe -verb runas -argumentlist \"-executionpolicy bypass -noexit -command Remove-Item -path "'C:\Users\*\AppData\Local\Microsoft\Edge\User Data\Default\Cache\*'" -Recurse -Force -EA SilentlyContinue -Verbose""`
 
 ***
-This PowerShell command does the following _(it only specifies Chrome in this description but wherever you see chrome mentioned, you can safely substitute  what is being described to also apply to Edge)_.
+This CLI command does the following _(it only specifies Chrome in this description but wherever you see chrome mentioned, you can safely substitute  what is being described to also apply to Edge)_.
 1. It starts a new instance of PowerShell with elevated privileges (administrator rights). This is done by the `start-process powershell.exe -verb runas` part of the command.
 2. It sets the execution policy to `bypass`, which means scripts will be allowed to run, and it won't exit the PowerShell after the command is run (`-noexit`).
 3. It executes the `Remove-Item` cmdlet with the `-path` parameter set to `'C:\Users\*\AppData\Local\Google\Chrome\User Data\Default\Cache\*'`. This path points to the cache folder of the Google Chrome browser for all users (`*` is a wildcard that matches any string). 
