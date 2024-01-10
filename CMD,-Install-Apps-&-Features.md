@@ -1,9 +1,11 @@
 ## Active Directory Lightweight Directory Services – Windows Feature 
 > PS
+
 `Get-WindowsOptionalFeature -Online | Where-Object {$_.FeatureName -like "*AD LDS*"}; if ($?) { Write-Host "Command succeeded" } else { Write-Host "Command failed" }`
 
 ## Active Directory Domain Services – Optional Windows Feature 
 > CLI
+
 * Install: `DISM /Online /Add-Capability /CapabilityName:Rsat.ActiveDirectory.DS-LDS.Tools~~~~0.0.1.0` 
 * Check Status: `DISM.exe /Online /Get-CapabilityInfo /CapabilityName:Rsat.ActiveDirectory.DS-LDS.Tools~~~~0.0.1.0` 
 
@@ -19,6 +21,7 @@
 
 ## Libre Office   
 > PS
+
 `$LibreOfficeUri = "https://downloadarchive.documentfoundation.org/libreoffice/old/7.3.7.2/win/x86_64/LibreOffice_7.3.7.2_Win_x64.msi"; $LibreOfficeInstaller = "$env:TEMP\LibreOffice.msi"; Invoke-WebRequest -Uri $LibreOfficeUri -OutFile $LibreOfficeInstaller; Start-Process -FilePath "msiexec.exe" -ArgumentList "/i $LibreOfficeInstaller /quiet" -Wait`  
 
 `Write-Output "INFO: Setting Libre Office as default app for ALL CURRENT-EXISTING USERS (NOT Future-New Users), to handle old & new Word, Excel, and PowerPoint file formats"; $WordRegKey = "Registry::HKEY_CLASSES_ROOT\.doc"; $ExcelRegKey = "Registry::HKEY_CLASSES_ROOT\.xls"; $PowerPointRegKey = "Registry::HKEY_CLASSES_ROOT\.ppt"; $WordRegKeyX = "Registry::HKEY_CLASSES_ROOT\.docx"; $ExcelRegKeyX = "Registry::HKEY_CLASSES_ROOT\.xlsx"; $PowerPointRegKeyX = "Registry::HKEY_CLASSES_ROOT\.pptx"; if (!(Test-Path $WordRegKey)) { New-Item -Path $WordRegKey -Force | Out-Null }; Set-ItemProperty -Path $WordRegKey -Name "(Default)" -Value "LibreOffice.WriterDocument.1"; if (!(Test-Path $ExcelRegKey)) { New-Item -Path $ExcelRegKey -Force | Out-Null }; Set-ItemProperty -Path $ExcelRegKey -Name "(Default)" -Value "LibreOffice.CalcDocument.1"; if (!(Test-Path $PowerPointRegKey)) { New-Item -Path $PowerPointRegKey -Force | Out-Null }; Set-ItemProperty -Path $PowerPointRegKey -Name "(Default)" -Value "LibreOffice.ImpressDocument.1"; if (!(Test-Path $WordRegKeyX)) { New-Item -Path $WordRegKeyX -Force | Out-Null }; Set-ItemProperty -Path $WordRegKeyX -Name "(Default)" -Value "LibreOffice.WriterDocument.1"; if (!(Test-Path $ExcelRegKeyX)) { New-Item -Path $ExcelRegKeyX -Force | Out-Null }; Set-ItemProperty -Path $ExcelRegKeyX -Name "(Default)" -Value "LibreOffice.CalcDocument.1"; if (!(Test-Path $PowerPointRegKeyX)) { New-Item -Path $PowerPointRegKeyX -Force | Out-Null }; Set-ItemProperty -Path $PowerPointRegKeyX -Name "(Default)" -Value "LibreOffice.ImpressDocument.1"; Write-Output "INFO: Done!"` 
