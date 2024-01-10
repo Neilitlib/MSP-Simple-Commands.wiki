@@ -11,6 +11,6 @@ I'm Neil, your IT Librarian.
 * _Use the Windows Sandbox feature (google this) if you lack a Lab Environment._
 
 * **Remember:**
-* > Never break more PCs than you are capable of fixing in a single day.
+> Never break more PCs than you are capable of fixing in a single day.
 
 
