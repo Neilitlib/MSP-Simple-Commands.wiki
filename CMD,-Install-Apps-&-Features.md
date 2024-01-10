@@ -1,3 +1,8 @@
+* You can see the main & _**REPEATABLE**_ format of these is to create an Apps folder in the root C:\ directory if one does not exits
+* Then use the Invoke-WebRequest to download a file from a specific URL to the apps folder
+* Then use the Start-Process to begin the install with varios -silent or -quiet or similar syntax
+* You can even host files to be downloaded on your company website; **EX:** _https://mspcompany.com/files/filename.exe_
+
 ## Active Directory Lightweight Directory Services – Windows Feature 
 > PS
 
