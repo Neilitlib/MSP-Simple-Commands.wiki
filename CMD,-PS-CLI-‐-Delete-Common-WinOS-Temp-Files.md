@@ -1,4 +1,6 @@
-* Both of these commands do the same thing but can be run in either PS or CLI
+* Clears up disk space
+* Both of these commands do the same thing but you and run them in either PS or CLI
+* Typically has no adverse effects in production environments, other than what is described in the summary below
 
 ### PS
 `Remove-Item -recurse -force "C:\Windows\Prefetch\*"; Remove-Item -recurse -force "C:\Windows\Temp\*"; Remove-Item -recurse -force "C:\Windows\Logs\CBS\*"; Remove-Item -recurse -force "C:\Users\*\AppData\Roaming\Microsoft\Windows\Recent Items\*"`
