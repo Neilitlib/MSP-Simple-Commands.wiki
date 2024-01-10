@@ -3,6 +3,7 @@
 * Typically has no adverse effects in production environments, other than what is described in the summary below
 
 > PS
+
 `Remove-Item -recurse -force "C:\Windows\Prefetch\*"; Remove-Item -recurse -force "C:\Windows\Temp\*"; Remove-Item -recurse -force "C:\Windows\Logs\CBS\*"; Remove-Item -recurse -force "C:\Users\*\AppData\Roaming\Microsoft\Windows\Recent Items\*"`
 
 ***
@@ -14,6 +15,7 @@ This PowerShell command performs the following actions:
 * In summary, this command is used to clear certain system and user-specific files from your computer. Please be aware that while none of these actions should cause permanent damage to your system, they may have temporary effects such as slowing down your system (due to clearing Prefetch), causing programs to recreate temporary files (due to clearing Temp), losing troubleshooting information (due to clearing CBS logs), and losing quick access to recent items (due to clearing Recent Items). Always make sure you understand the implications of a command before running it.
 
 > CLI
+
 `powershell.exe -command "start-process powershell.exe -verb runas -argumentlist \"-executionpolicy bypass -noexit -command Remove-Item -recurse -force "C:\Windows\Prefetch\*""" &&powershell.exe -command "start-process powershell.exe -verb runas -argumentlist \"-executionpolicy bypass -noexit -command Remove-Item -recurse -force "C:\Windows\Temp\*""" && powershell.exe -command "start-process powershell.exe -verb runas -argumentlist \"-executionpolicy bypass -noexit -command Remove-Item -recurse -force "C:\Windows\Logs\CBS\*""" && powershell.exe -command "start-process powershell.exe -verb runas -argumentlist \"-executionpolicy bypass -noexit -command Remove-Item -recurse -force "C:\Users\*\AppData\Roaming\Microsoft\Windows\Recent Items\*""" `
 
 ***
