@@ -1,6 +1,6 @@
 * You can see the _**REPEATABLE**_ code format of these is to create an Apps folder in the root C:\ directory if one does not exist
 * Then use the Invoke-WebRequest to download a file from a specific URL to the Apps folder
-* Then use the Start-Process to begin the install with varios -silent or -quiet or similar syntax
+* Then use the Start-Process to begin the installation with various -silent or -quiet or similar syntax
 * You can even modify the folder and path that gets created
 * You can even host files to be downloaded on your company website; **EX:** _https://mspcompany.com/files/filename.exe_
 
@@ -32,6 +32,12 @@
 
 `Write-Output "INFO: Setting Libre Office as default app for ALL CURRENT-EXISTING USERS (NOT Future-New Users), to handle old & new Word, Excel, and PowerPoint file formats"; $WordRegKey = "Registry::HKEY_CLASSES_ROOT\.doc"; $ExcelRegKey = "Registry::HKEY_CLASSES_ROOT\.xls"; $PowerPointRegKey = "Registry::HKEY_CLASSES_ROOT\.ppt"; $WordRegKeyX = "Registry::HKEY_CLASSES_ROOT\.docx"; $ExcelRegKeyX = "Registry::HKEY_CLASSES_ROOT\.xlsx"; $PowerPointRegKeyX = "Registry::HKEY_CLASSES_ROOT\.pptx"; if (!(Test-Path $WordRegKey)) { New-Item -Path $WordRegKey -Force | Out-Null }; Set-ItemProperty -Path $WordRegKey -Name "(Default)" -Value "LibreOffice.WriterDocument.1"; if (!(Test-Path $ExcelRegKey)) { New-Item -Path $ExcelRegKey -Force | Out-Null }; Set-ItemProperty -Path $ExcelRegKey -Name "(Default)" -Value "LibreOffice.CalcDocument.1"; if (!(Test-Path $PowerPointRegKey)) { New-Item -Path $PowerPointRegKey -Force | Out-Null }; Set-ItemProperty -Path $PowerPointRegKey -Name "(Default)" -Value "LibreOffice.ImpressDocument.1"; if (!(Test-Path $WordRegKeyX)) { New-Item -Path $WordRegKeyX -Force | Out-Null }; Set-ItemProperty -Path $WordRegKeyX -Name "(Default)" -Value "LibreOffice.WriterDocument.1"; if (!(Test-Path $ExcelRegKeyX)) { New-Item -Path $ExcelRegKeyX -Force | Out-Null }; Set-ItemProperty -Path $ExcelRegKeyX -Name "(Default)" -Value "LibreOffice.CalcDocument.1"; if (!(Test-Path $PowerPointRegKeyX)) { New-Item -Path $PowerPointRegKeyX -Force | Out-Null }; Set-ItemProperty -Path $PowerPointRegKeyX -Name "(Default)" -Value "LibreOffice.ImpressDocument.1"; Write-Output "INFO: Done!"` 
 
+> This PowerShell script does two main things:
+> 1. **Downloads and Installs LibreOffice:**
+   The script first defines a URL to the LibreOffice installer and a local path where the installer will be downloaded. It then uses `Invoke-WebRequest` to download the installer from the specified URL to the local path. After the download is complete, it starts the installation process using `msiexec.exe` with the `/i` (install) and `/quiet` (silent install) options.
+> 2. **Sets LibreOffice as the Default Application:**
+   The script outputs an informational message about setting LibreOffice as the default application for handling Word, Excel, and PowerPoint file formats for all current users. It then defines registry keys for each file format (.doc, .xls, .ppt, .docx, .xlsx, .pptx). For each file format, it checks if the registry key exists. If not, it creates a new one. It then sets the default value of the registry key to the corresponding LibreOffice application (Writer for .doc and .docx, Calc for .xls and .xlsx, Impress for .ppt and .pptx). Finally, it outputs a message indicating that the operation is done.
+> Please note that this script should be run with administrative privileges as it involves changes to the system registry and software installation. Also, be aware that it sets LibreOffice as the default application for the mentioned file formats for all current users, but not for future new users. Always be cautious when running scripts that modify your system configuration.
 
 ## FreeFileSync  
 > PS  
