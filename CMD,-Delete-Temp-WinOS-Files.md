@@ -1,5 +1,5 @@
 * Clears up disk space
-* Both of these commands do the same thing but you and run them in either PS or CLI
+* _**Both of these commands do the same thing**_ but you and run them in either PS or CLI
 * Typically has no adverse effects in production environments, other than what is described in the summary below
 
 > PS
