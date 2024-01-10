@@ -1,43 +1,31 @@
-# Active Directory Lightweight Directory Services – Windows Feature 
-## PS
+## Active Directory Lightweight Directory Services – Windows Feature 
+### PS
 `Get-WindowsOptionalFeature -Online | Where-Object {$_.FeatureName -like "*AD LDS*"}; if ($?) { Write-Host "Command succeeded" } else { Write-Host "Command failed" } `
 
-# Active Directory Domain Services – Optional Windows Feature 
-## CLI
+## Active Directory Domain Services – Optional Windows Feature 
+### CLI
 Install: DISM /Online /Add-Capability /CapabilityName:Rsat.ActiveDirectory.DS-LDS.Tools~~~~0.0.1.0 
 Check Status: DISM.exe /Online /Get-CapabilityInfo /CapabilityName:Rsat.ActiveDirectory.DS-LDS.Tools~~~~0.0.1.0 
 
- 
+## Adobe  
+### PS  
 
-Adobe  
-PS  
+`$folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; Invoke-WebRequest -Uri ftp://ftp.adobe.com/pub/adobe/reader/win/AcrobatDC/2001320064/AcroRdrDC2001320064_en_US.exe -OutFile C:\apps\AcroRdrDC2001320064_en_US.exe; Start-Process -FilePath "C:\apps\AcroRdrDC2001320064_en_US.exe" -ArgumentList "--silent --install"  `
 
-$folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; Invoke-WebRequest -Uri ftp://ftp.adobe.com/pub/adobe/reader/win/AcrobatDC/2001320064/AcroRdrDC2001320064_en_US.exe -OutFile C:\apps\AcroRdrDC2001320064_en_US.exe; Start-Process -FilePath "C:\apps\AcroRdrDC2001320064_en_US.exe" -ArgumentList "--silent --install"  
+## Chrome 
+### PS
 
-Chrome 
-PS
+`$folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; Invoke-WebRequest -Uri http://dl.google.com/chrome/install/latest/chrome_installer.exe -OutFile C:\apps\chrome_installer.exe; Start-Process -FilePath "C:\apps\chrome_installer.exe" -ArgumentList "/silent /install" ` 
 
-$folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; Invoke-WebRequest -Uri http://dl.google.com/chrome/install/latest/chrome_installer.exe -OutFile C:\apps\chrome_installer.exe; Start-Process -FilePath "C:\apps\chrome_installer.exe" -ArgumentList "/silent /install"  
+## RingCentral
+### PS
 
- 
+`$folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; Invoke-WebRequest -Uri https://app.ringcentral.com/download/RingCentral.exe -OutFile C:\apps\RingCentral.exe; Start-Process -FilePath "C:\apps\RingCentral.exe" -ArgumentList "/silent /install"  `
 
- 
+## Teams for Work/School  
+### PS  
 
-  
-
-RingCentral
-PS
-
-$folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; Invoke-WebRequest -Uri https://app.ringcentral.com/download/RingCentral.exe -OutFile C:\apps\RingCentral.exe; Start-Process -FilePath "C:\apps\RingCentral.exe" -ArgumentList "/silent /install"  
-
-  
-
-  
-
-Teams for Work/School  
-PS  
-
-$folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; Get-AppxPackage MicrosoftTeams* | Remove-AppxPackage; Invoke-WebRequest -Uri https://statics.teams.cdn.office.net/production-windows/1.6.00.22378/TeamsSetup.exe -OutFile C:\apps\TeamsSetup.exe; Start-Process -FilePath "C:\apps\TeamsSetup.exe" -ArgumentList "-s" -Wait  
+`$folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; Get-AppxPackage MicrosoftTeams* | Remove-AppxPackage; Invoke-WebRequest -Uri https://statics.teams.cdn.office.net/production-windows/1.6.00.22378/TeamsSetup.exe -OutFile C:\apps\TeamsSetup.exe; Start-Process -FilePath "C:\apps\TeamsSetup.exe" -ArgumentList "-s" -Wait`  
 
 Libre Office   
 PS
