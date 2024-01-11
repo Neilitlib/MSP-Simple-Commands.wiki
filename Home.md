@@ -4,7 +4,7 @@
 * You'll learn how to manage the environment, not the Vendor-Ware, so you can work Any-Ware! _(ba-dum-ching)_
 * I'll teach you my methods for coding with **ZERO** PowerShell knowledge, and with repetition, you will learn basic scripting.
 * This is my daily-use script library in my current MSP role as of Jan 2024.
-* By most standards I am an amateur and welcome feedback, but this is to demonstrate Tier 1's **CAN** do PowerShell!
+* By most standards I am an PowerShell Amateur and welcome feedback, but this is to demonstrate Tier 1's **CAN** do PowerShell!
 
 ### Articles and Tags:
 > * **CMD Article** -- single line of code, typically copy-paste execution, typically contains multiple commands in a single string.
