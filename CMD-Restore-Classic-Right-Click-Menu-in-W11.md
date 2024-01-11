@@ -15,3 +15,11 @@
 `reg.exe delete "HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}" /f`
 
 > Undoes changes from the command above and restores the default W11 Right Click Menu
+
+***
+Classic:
+![image](https://github.com/Neilitlib/MSP-Simple-Commands/assets/156208958/0d656288-1783-44f6-8123-469489d194a8)
+
+Default: 
+![image](https://github.com/Neilitlib/MSP-Simple-Commands/assets/156208958/150eee40-c7e3-4ae7-aa9b-a317650e5587)
+
