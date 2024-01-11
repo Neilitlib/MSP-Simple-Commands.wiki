@@ -14,7 +14,7 @@
 ### Silently Upgrade Windows 10 to Windows 11
 > PS
 
-1. `Install-PackageProvider -Name NuGet -Force -Confirm:$false`
+1. `Set-ExecutionPolicy Bypass; Install-PackageProvider -Name NuGet -Force -Confirm:$false`
 
 > Installs the NuGet package provider without asking for user confirmation
 
