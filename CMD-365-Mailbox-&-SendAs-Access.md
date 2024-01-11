@@ -8,9 +8,9 @@
 
 `Add-MailboxPermission -Identity "Mailbox@Domain.COM" -User "User@Domain.COM" -AccessRights FullAccess -InheritanceType All -AutoMapping:$true; Add-RecipientPermission "Mailbox@Domain.COM" -Trustee "User@Domain.COM" -AccessRights SendAs; Disconnect-AzureAD`
 
-> Change both instances of `Mailbox@Domain.COM` to the inbox you want your target user to access
+> Change _**both**_ instances of `Mailbox@Domain.COM` to the inbox you want your target user to access
 
-> Change both instances of `User@Domain.COM` to the target user that needs access
+> Change _**both**_ instances of `User@Domain.COM` to the target user that needs access
 
  ***
 1. `Add-MailboxPermission -Identity "Mailbox@Domain.COM" -User "User@Domain.COM" -AccessRights FullAccess -InheritanceType All -AutoMapping:$true`: This is a PowerShell command used in Microsoft Exchange Server or Exchange Online. It grants "Full Access" permissions to the user (`User@Domain.COM`) on the mailbox (`Mailbox@Domain.COM`). The `-AutoMapping:$true` parameter allows the mailbox to be automatically mapped in the user's Outlook.
