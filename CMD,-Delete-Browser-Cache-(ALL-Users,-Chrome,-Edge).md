@@ -3,11 +3,11 @@
 
 # Chrome:
 > PS
-`Remove-Item -Path 'C:\Users\*\AppData\Local\Google\Chrome\User Data\Default\Cache\*' -Recurse -Force -ErrorAction SilentlyContinue -Verbose`
+`Remove-Item -Path 'C:\Users\*\AppData\Local\Google\Chrome\User Data\Default\Cache\*' -Recurse -Force -ErrorAction Continue -Verbose`
 
 # Edge:
 > PS
-`Remove-Item -Path 'C:\Users\*\AppData\Local\Microsoft\Edge\User Data\Default\Cache\*' -Recurse -Force -ErrorAction SilentlyContinue -Verbose`
+`Remove-Item -Path 'C:\Users\*\AppData\Local\Microsoft\Edge\User Data\Default\Cache\*' -Recurse -Force -ErrorAction Continue -Verbose`
 
 ***
 This Powershell command does the following _(it only specifies Edge in **this** description below but wherever you see Edge mentioned, you can safely substitute what is being described to also apply to the Chrome command)_:
