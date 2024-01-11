@@ -1,18 +1,19 @@
 # Welcome to the MSP-Simple-Commands wiki!
 
-* This is a Proof-Of-Concept demonstrating ANY new technician can make & leverage PowerShell and Command Line code on Day 1 of Employment
-* For Tier 1 Technicians working at MSPs, that have Powershell/Command Line capable Vendor-Ware (ConnectWise/Ninja RMM/Etc)
-* You'll learn how to manage the environment, not the Vendor-Ware, so you can work Any-Ware! _(ba-dum-ching)_
-* You'll learn to leverage available tools to make custom commands for your environments
 * While I am well beyond my Tier 1 days, my trainees and supervisors use this code base daily
    * This repository was built using the techniques described below
 
-### Articles and Tags:
-> * **CMD Article** -- typically copy-paste execution, typically contains multiple commands in a single string.
+* This is a Proof-Of-Concept that ANY new technician can make & leverage code on Day 1 of Employment and have an immediate impact
+   * For Tier 1 Technicians working at MSPs, that have Powershell/Command Line capable Vendor-Ware (ConnectWise/Ninja RMM/Etc)
+   * You'll learn how to manage the environment, not the Vendor-Ware, so you can work Any-Ware! _(ba-dum-ching)_
+   * You'll learn to leverage available tools to make custom commands for your environments
 
-> * **Guide Article** -- multiple lines of code, typically copy-paste execution, typically contains multiple commands in a step-by-step format.
 
-> * **PS** or **CLI** Tag -- Powershell Code or Command Line Interface code, run all code as Administrator or in an x64 Administrator PS/CLI console.
+# Articles and Tags:
+   * **CMD Article** -- typically copy-paste execution, typically contains multiple commands in a single string
+   * **Guide Article** -- multiple lines of code, typically copy-paste execution, typically contain multiple commands in a step-by-step format
+     > **PS** or **CLI** Tag -- Powershell or Command Line Interface code, run all code as Administrator or in an x64 Administrator PS/CLI console
+
 
 ##### * Use this codebase at your own risk & start small with any testing.
 ##### * Use the Windows Sandbox feature (google this) if you lack a Lab Environment.
