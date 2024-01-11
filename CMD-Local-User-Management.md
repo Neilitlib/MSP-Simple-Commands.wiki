@@ -24,6 +24,6 @@
 * Example: `net user John /active:no`
 * Example: `net user MspAdmin /active:no`
 
-### Add/Remove "Domain Users" as local administrators
+### Add/Remove "Domain Users" as local admins
 * Add: `net localgroup administrators "domain users" /add`
 * Remove: `net localgroup administrators "domain users" /delete`
