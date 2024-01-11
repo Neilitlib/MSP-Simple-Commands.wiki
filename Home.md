@@ -33,9 +33,8 @@
 
 # ZERO Knowledge but Immediate Impact
 _**You need ZERO Knowledge in Powershell or Command Line to be effective!**_
-
+> "Hey Jeeves, write me a script that clears temporary browser files across multiple users for Chrome and Edge and also clears temporary windows files."
 * Google it, someone else likely needed or posted similar code
+* Make A.I. craft it for you, Office365 gives you access to Chat-GPTv4 through bing.com!
 * Join a Technical Community and seek help from fellow professionals. I recommend MSP Geek's Discord
     https://discord.com/servers/mspgeek-801971115013963818
-* Make A.I. craft it for you, Office365 gives you access to Chat-GPTv4 through bing.com!
-> "Write me a script that clears temporary browser files across multiple users for Chrome and Edge and also clears temporary windows files"
