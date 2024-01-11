@@ -1,6 +1,6 @@
 # Welcome to the MSP-Simple-Commands wiki!
 
-* While I am well beyond my Tier 1 days, my trainees and supervisors use this code base daily
+* While I am well beyond my Tier 1 days, my trainees _and supervisors_ use this code base daily
    * This repository was built using the techniques described below
 
 * This is a Proof-Of-Concept that ANY new technician can make & leverage code on Day 1 of Employment and have an immediate impact
