@@ -1,4 +1,4 @@
-* Clears up disk space by deleting a bunch of temporary files that build up over time from normal use.
+* Clears up disk space.
 * Typically has no adverse effects in production environments, other than what is described in the summary below the string.
 
 > PS
