@@ -9,7 +9,9 @@
 
 `$securePassword = ConvertTo-SecureString "TypePASSWORDhere" -AsPlainText -Force; Set-AzureADUserPassword -ObjectId 'User@Domain.COM' -Password $securePassword; Write-Output "The specified password has been set"; Disconnect-AzureAD`
 
-> Please replace _TypePASSWORDhere_ with the desired password (must meet complexity requirements), and _User@Domain.COM_ with the target user's address
+> Replace _TypePASSWORDhere_ with the desired password (must meet complexity requirements)
+
+> Replace _User@Domain.COM_ with the target user's address
 
 ### Set Random Password & Display On Screen
 > PS
