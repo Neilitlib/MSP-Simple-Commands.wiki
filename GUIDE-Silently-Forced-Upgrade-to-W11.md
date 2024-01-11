@@ -14,9 +14,9 @@
 ### Silently Upgrade Windows 10 to Windows 11
 > PS
 
-`Set-ExecutionPolicy Bypass -Force -Confirm:$false; Install-PackageProvider -Name NuGet -Force -Confirm:$false; Install-Module PSWindowsUpdate -Force -Confirm:$false`
+1. `Set-ExecutionPolicy Bypass -Force -Confirm:$false; Install-PackageProvider -Name NuGet -Force -Confirm:$false; Install-Module PSWindowsUpdate -Force -Confirm:$false`
 
-`Import-Module PSWindowsUpdate; $dir = 'C:\temp\Win11'; New-Item -ItemType Directory -Path $dir; $webClient = New-Object System.Net.WebClient; $url = 'https://go.microsoft.com/fwlink/?linkid=2171764'; $file = "$($dir)\Windows11InstallationAssistant.exe"; $webClient.DownloadFile($url,$file); Start-Process -FilePath $file -ArgumentList "/quietinstall /skipeula /auto upgrade /NoRestartUI /copylogs $dir"`
+2. `Import-Module PSWindowsUpdate; $dir = 'C:\temp\Win11'; New-Item -ItemType Directory -Path $dir; $webClient = New-Object System.Net.WebClient; $url = 'https://go.microsoft.com/fwlink/?linkid=2171764'; $file = "$($dir)\Windows11InstallationAssistant.exe"; $webClient.DownloadFile($url,$file); Start-Process -FilePath $file -ArgumentList "/quietinstall /skipeula /auto upgrade /NoRestartUI /copylogs $dir"`
 
 ***
 This PowerShell script performs the following actions:
