@@ -23,4 +23,5 @@ Step 2 performs the following actions:
 After running these commands, you should be able to manage your Azure Active Directory resources from your PowerShell session. Please note that you need to have the AzureAD module installed on your machine to use these commands. If it's not installed, you can install it using the `Install-Module AzureAD` command. Also, these commands might require elevated permissions (Run as Administrator) to execute successfully. Always ensure you understand the implications of a command before running it, especially when it involves changing system settings or installing new software. If you're not sure, it's a good idea to ask for help or do some research. Also, always make sure the scripts you run are from a trusted source.
 ***
 Step 4 performs the following actions:
+
 The `Disconnect-AzureAD` command is used to disconnect from your Azure Active Directory (Azure AD) session in PowerShell. After running this command, you will no longer be connected to Azure AD, and you won't be able to manage your Azure AD resources from your current PowerShell session until you reconnect using the `Connect-AzureAD` command.
