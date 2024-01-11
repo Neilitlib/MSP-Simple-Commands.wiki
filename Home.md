@@ -28,7 +28,7 @@
 
 ***
 
-# ZERO Knowledge but Immediate Results
+# ZERO Knowledge but Immediate Impact
 _**You need ZERO Knowledge in Powershell or Command Line to be effective!**_
 
 * Google it, someone else likely needed or posted similar code
