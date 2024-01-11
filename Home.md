@@ -4,7 +4,7 @@
    * This repository was built using the techniques described below
 
 * This is a Proof-Of-Concept that ANY new technician can make & leverage code on Day 1 of Employment and have an immediate impact
-   * For Tier 1 Technicians working at MSPs, that have Powershell/Command Line capable Vendor-Ware (ConnectWise/Ninja RMM/Etc)
+   * For Tier 1 Technicians that have Powershell/Command Line capable Vendor-Ware (ConnectWise/Ninja RMM/Etc)
    * You'll learn how to manage the environment, not the Vendor-Ware, so you can work Any-Ware! _(ba-dum-ching)_
    * You'll learn to leverage available tools to make custom commands for your environments
 
