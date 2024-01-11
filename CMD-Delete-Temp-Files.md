@@ -3,7 +3,6 @@
 * Deletes Edge/Chrome Browser caches for all Windows users
 * Typically has no adverse effects in production environments
 
-### Delete Temporary WinOS/Edge/Chrome files for All Users
 > PS
 
 `Remove-Item -path 'C:\Windows\Prefetch\*' -Recurse -Force -ErrorAction Continue -Verbose; Remove-Item -path 'C:\Windows\Temp\*' -Recurse -Force -ErrorAction Continue -Verbose; Remove-Item -path 'C:\Windows\Logs\CBS\*' -Recurse -Force -ErrorAction Continue -Verbose; Remove-Item -path 'C:\Users\*\AppData\Roaming\Microsoft\Windows\Recent Items\*' -Recurse -Force -ErrorAction Continue -Verbose; Remove-Item -Path 'C:\Users\*\AppData\Local\Google\Chrome\User Data\Default\Cache\*' -Recurse -Force -ErrorAction Continue -Verbose; Remove-Item -Path 'C:\Users\*\AppData\Local\Microsoft\Edge\User Data\Default\Cache\*' -Recurse -Force -ErrorAction Continue -Verbose`
