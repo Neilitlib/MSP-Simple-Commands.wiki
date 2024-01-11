@@ -1,4 +1,4 @@
-#### Pre-Requisite Steps:
+### Pre-Requisite Steps:
 > PS 
 1. `Set-ExecutionPolicy RemoteSigned -Force; Install-PackageProvider -Name NuGet -RequiredVersion 2.8.5.201 -Force; Install-Module -Name AzureAD -Force`
 2. `Import-Module AzureAD; Connect-AzureAD`
@@ -7,14 +7,14 @@
 ### Reset Password to Specified
 > PS
 
-    $password = "TypePASSWORDhere"; Set-AzureADUserPassword -ObjectId 'User@Domain.COM' -Password $password; Write-Output "`n$password`n"; Disconnect-AzureAD
+`$password = "TypePASSWORDhere"; Set-AzureADUserPassword -ObjectId 'User@Domain.COM' -Password $password; Write-Output "$password"; Disconnect-AzureAD`
 
 > Please replace _TypePASSWORDhere_ with the desired password, and _User@Domain.COM_ with the target user's address
 
-### Reset Password to Random (Xxx####)
+### Reset Password to Random (Xxx####) & Display In Console as Output
 > PS
 
-    $randomPassword = (Get-Random -InputObject ([char[]]"ABCDEFGHIJKLMNOPQRSTUVWXYZ")) + ((Get-Random -InputObject ([char[]]"abcdefghijklmnopqrstuvwxyz") -Count 2) -join "") + ((Get-Random -InputObject ([char[]]"0123456789") -Count 5) -join ""); $newPassword = ConvertTo-SecureString $randomPassword -AsPlainText -Force; Set-AzureADUserPassword -ObjectId 'User@Domain.COM' -Password $newPassword; Write-Output "`n$randomPassword`n"; Disconnect-AzureAD
+`$randomPassword = (Get-Random -InputObject ([char[]]"ABCDEFGHIJKLMNOPQRSTUVWXYZ")) + ((Get-Random -InputObject ([char[]]"abcdefghijklmnopqrstuvwxyz") -Count 2) -join "") + ((Get-Random -InputObject ([char[]]"0123456789") -Count 5) -join ""); $newPassword = ConvertTo-SecureString $randomPassword -AsPlainText -Force; Set-AzureADUserPassword -ObjectId 'User@Domain.COM' -Password $newPassword; Write-Output "$randomPassword"; Disconnect-AzureAD`
 
 ***
 This script is written in PowerShell and it does the following:
@@ -54,7 +54,7 @@ This line outputs the new password.
 ```powershell
 Disconnect-AzureAD
 ```
-This line disconnects from Azure AD. 
+This line disconnects from Azure AD.
 
 Remember to handle passwords securely and responsibly.
 
