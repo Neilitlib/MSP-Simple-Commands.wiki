@@ -4,8 +4,6 @@
 
 `Set-ExecutionPolicy Bypass -Force -Confirm:$false; Install-PackageProvider -Name NuGet -Force -Confirm:$false; Install-Module PSWindowsUpdate -Force -Confirm:$false`
 
-> Installs the NuGet & PSWindowsUpdate package providers without asking for user confirmation
-
 `Import-Module PSWindowsUpdate; @("Quality Updates", "Driver Updates", "Security Updates", "Critical Updates", "Update Rollups", "Definition Updates", "Servicing Stack Updates") | % { Get-WindowsUpdate -MicrosoftUpdate -Category $_ -Install -AcceptAll -AutoReboot }`
 
 ***
