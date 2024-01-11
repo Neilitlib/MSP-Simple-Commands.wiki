@@ -1,7 +1,7 @@
 ### Prerequisite Steps
 (https://github.com/Neilitlib/MSP-Simple-Shell-Commands/wiki/GUIDE-Azure-365-PS-Prerequisites)
 
-### Mailbox & SendAs Access for a user
+### Mailbox Access & SendAs Permissions
 > PS
 
 `Import-Module AzureAD; Connect-AzureAD`
