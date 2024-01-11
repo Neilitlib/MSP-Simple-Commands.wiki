@@ -5,9 +5,11 @@
 > * **CMD** Article = single line of code, typically copy-paste execution, typically contains multiple commands in a single string.
 > * **Guide** Article = multiple lines of code, typically copy-paste execution, typically contains multiple commands in a step-by-step format.
 > * **PS** or **CLI** Tag= Powershell Code or Command Line Interface code, run as administrator.
+### * I am 100% an amateur at Powershell and welcome feedback, but that's the point, Tier 1's CAN do Powershell!
+### * I use these codes daily in my current role, I am the only one crafting scripts for our MSP.
+### * Use this codebase at your own risk & start small with any testing.
+### * Use the Windows Sandbox feature (google this) if you lack a Lab Environment.
 
-### Use this codebase at your own risk & start small with any testing.
-### Use the Windows Sandbox feature (google this) if you lack a Lab Environment.
 # _**Remember:** Never break more PCs than you are capable of fixing in a single day._
 
 
