@@ -2,9 +2,9 @@
 
 > PS
 
-`Set-ExecutionPolicy Bypass -Force -Confirm:$false; Install-PackageProvider -Name NuGet -Force -Confirm:$false; Install-Module PSWindowsUpdate -Force -Confirm:$false`
+1. `Set-ExecutionPolicy Bypass -Force -Confirm:$false; Install-PackageProvider -Name NuGet -Force -Confirm:$false; Install-Module PSWindowsUpdate -Force -Confirm:$false`
 
-`Import-Module PSWindowsUpdate; @("Quality Updates", "Driver Updates", "Security Updates", "Critical Updates", "Update Rollups", "Definition Updates", "Servicing Stack Updates") | % { Get-WindowsUpdate -MicrosoftUpdate -Category $_ -Install -AcceptAll -AutoReboot }`
+2. `Import-Module PSWindowsUpdate; @("Quality Updates", "Driver Updates", "Security Updates", "Critical Updates", "Update Rollups", "Definition Updates", "Servicing Stack Updates") | % { Get-WindowsUpdate -MicrosoftUpdate -Category $_ -Install -AcceptAll -AutoReboot }`
 
 ***
 This PowerShell script performs the following actions:
