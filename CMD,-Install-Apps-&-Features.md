@@ -1,8 +1,8 @@
 * You can see the _**REPEATABLE**_ code format of these is to create an Apps folder in the root C:\ directory if one does not exist
 * Then use the Invoke-WebRequest to download a file from a specific URL to the Apps folder
-* Then use the Start-Process to begin the installation with various -silent or -quiet or similar syntax
-* You can even modify the folder and path that gets created
-* You can even host files to be downloaded on your company website; **EX:** _https://mspcompany.com/files/filename.exe_
+* Then use the Start-Process to begin the installation with various syntax such as -silent, -quiet, etc
+* You can modify the folder and path that gets created
+* You can host your own files to be downloaded on your company website; **EX:** _https://mspcompany.com/files/filename.exe_
 
 ## Active Directory Lightweight Directory Services – Windows Feature 
 > PS
