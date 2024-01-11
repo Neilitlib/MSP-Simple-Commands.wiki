@@ -1,10 +1,10 @@
 # Welcome to the MSP-Simple-Commands wiki!
 
+* This is a Proof-Of-Concept demonstrating ANY new technician can make & leverage PowerShell and Command Line code on Day 1 of Employment
 * For Tier 1 Technicians working at MSPs, that have Powershell/Command Line capable Vendor-Ware (ConnectWise/Ninja RMM/Etc)
 * You'll learn how to manage the environment, not the Vendor-Ware, so you can work Any-Ware! _(ba-dum-ching)_
-* I'll teach you my methods for coding with **ZERO** PowerShell knowledge, and with repetition, you will learn basic scripting.
+* You'll learn to leverage available tools to make custom commands for your environments
 * This is my daily-use script library in my current MSP role as of Jan 2024.
-* By most standards I am a PowerShell Amateur and welcome feedback, but this is to demonstrate Tier 1's **CAN** do PowerShell!
 
 ### Articles and Tags:
 > * **CMD Article** -- typically copy-paste execution, typically contains multiple commands in a single string.
@@ -30,9 +30,11 @@
 
 # ZERO Knowledge but Immediate Results
 _**You need ZERO Knowledge in Powershell or Command Line to be effective!**_
+
 * Google it, someone else likely needed or posted similar code
-* Make A.I. craft it for you, **Office365 gives you access to Chat-GPTv4 through bing.com**
+* Make A.I. craft it for you, Office365 gives you access to Chat-GPTv4 through bing.com!
+> "Write me a script that clears temporary browser files across multiple users for Chrome and Edge and also clears temporary windows files"
 * Cobble together code from various sources if you have to
-* Join a Technical Community and seek help from fellow professionals. I recommend MSP Geek's Discord.
+* Join a Technical Community and seek help from fellow professionals. I recommend MSP Geek's Discord
 
     https://discord.com/servers/mspgeek-801971115013963818
