@@ -1,5 +1,6 @@
 * The next time the user reboots their PC, they will have Windows 11
 * Useful for Windows 10 End-Of-Life upgrades
+* CAUTION, may break some software that is not compatible with Windows 11
 
 ### Deletes Potential "Block Upgrade" Registry Entries
 > CLI
