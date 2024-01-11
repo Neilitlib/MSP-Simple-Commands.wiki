@@ -20,11 +20,14 @@
 
 ***
 # Agile Design Philosophy
+> Learn by doing!
 * Your code should be employer non-specific so you can take it with you to your next job or promotion
+* Your code should be customer non-specific to work across multiple environments
 * Use place-holder variables such as User@Domain.COM instead of your actual administrator account
 * Expect to spend 2-4 hours on making/researching/combining code for complex issues
 * Test everything using **Windows Sandbox**, it's an amazing zero-config Virtual Machine built right into Windows
    * It's network capable, deletes everything on close, starts fresh on launch
+
 
 ***
 
@@ -32,9 +35,7 @@
 _**You need ZERO Knowledge in Powershell or Command Line to be effective!**_
 
 * Google it, someone else likely needed or posted similar code
+* Join a Technical Community and seek help from fellow professionals. I recommend MSP Geek's Discord
+    https://discord.com/servers/mspgeek-801971115013963818
 * Make A.I. craft it for you, Office365 gives you access to Chat-GPTv4 through bing.com!
 > "Write me a script that clears temporary browser files across multiple users for Chrome and Edge and also clears temporary windows files"
-* Cobble together code from various sources if you have to
-* Join a Technical Community and seek help from fellow professionals. I recommend MSP Geek's Discord
-
-    https://discord.com/servers/mspgeek-801971115013963818
