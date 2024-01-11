@@ -20,7 +20,7 @@
 ***
 
 # ZERO Knowledge Coding
-### You need ZERO Knowledge in Powershell or Command Line to be effective!
+_**You need ZERO Knowledge in Powershell or Command Line to be effective!**_
 * Google it, someone else likely needed or posted similar code
 * Make A.I. craft it for you, **Office365 gives you access to Chat-GPTv4 through bing.com**
 * Cobble together code from various sources if you have to
