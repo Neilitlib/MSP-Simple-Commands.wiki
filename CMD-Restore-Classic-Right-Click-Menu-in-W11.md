@@ -17,11 +17,7 @@
 > Undoes changes from the command above and restores the default W11 Right Click Menu
 
 ***
-Classic/Windows 10 Style:
+Classic/Windows 10 Style (Left) -- Default Windows 11 Style (Right)
 
-![image](https://github.com/Neilitlib/MSP-Simple-Commands/assets/156208958/0d656288-1783-44f6-8123-469489d194a8)
-
-Default Windows 11 Style: 
-
-![image](https://github.com/Neilitlib/MSP-Simple-Commands/assets/156208958/150eee40-c7e3-4ae7-aa9b-a317650e5587)
+![image](https://github.com/Neilitlib/MSP-Simple-Commands/assets/156208958/7bf3fb16-a313-4714-a5c7-86cafa243d14)
 
