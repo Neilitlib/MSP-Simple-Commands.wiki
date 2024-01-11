@@ -17,7 +17,7 @@
 ##### * Use the Windows Sandbox feature (google this) if you lack a Lab Environment.
 # _**Remember:** Never break more PCs than you are capable of fixing in a single day._
 
-
+***
 ***
 # Agile Design Philosophy
 > Learn by doing!
@@ -32,7 +32,7 @@
 ***
 
 # ZERO Knowledge but Immediate Impact
-_**You need ZERO Knowledge in Powershell or Command Line to be effective!**_
+_**You need ZERO Knowledge in Powershell or Command Line to make a difference!**_
 > "Hey Jeeves, write me a script that clears temporary browser files across multiple users for Chrome and Edge and also clears temporary windows files."
 * Google it, someone else likely needed or posted similar code
 * Make A.I. craft it for you
