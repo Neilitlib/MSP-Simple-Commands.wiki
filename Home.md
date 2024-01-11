@@ -17,13 +17,6 @@
 ##### * Use the Windows Sandbox feature (google this) if you lack a Lab Environment.
 # _**Remember:** Never break more PCs than you are capable of fixing in a single day._
 
-***
-
-# ZERO Knowledge Coding
-_**You need ZERO Knowledge in Powershell or Command Line to be effective!**_
-* Google it, someone else likely needed or posted similar code
-* Make A.I. craft it for you, **Office365 gives you access to Chat-GPTv4 through bing.com**
-* Cobble together code from various sources if you have to
 
 ***
 # Design Philosophy
@@ -32,3 +25,13 @@ _**You need ZERO Knowledge in Powershell or Command Line to be effective!**_
 * Expect to spend 2-4 hours on making/researching/combining code for complex issues
 * Test everything using **Windows Sandbox**, it's an amazing zero-config Virtual Machine built right into Windows
    * It's network capable, deletes everything on close, starts fresh on launch
+
+***
+
+# ZERO Knowledge Coding
+_**You need ZERO Knowledge in Powershell or Command Line to be effective!**_
+* Google it, someone else likely needed or posted similar code
+* Make A.I. craft it for you, **Office365 gives you access to Chat-GPTv4 through bing.com**
+* Cobble together code from various sources if you have to
+* Join a MSP Technical Community and seek help from fellow professionals. Try MSP Geek.
+    https://discord.com/servers/mspgeek-801971115013963818
