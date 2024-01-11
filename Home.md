@@ -4,7 +4,7 @@
 * For Tier 1 Technicians working at MSPs, that have Powershell/Command Line capable Vendor-Ware (ConnectWise/Ninja RMM/Etc)
 * You'll learn how to manage the environment, not the Vendor-Ware, so you can work Any-Ware! _(ba-dum-ching)_
 * You'll learn to leverage available tools to make custom commands for your environments
-* This is my daily-use script library in my current MSP role as of Jan 2024.
+* While I am well beyond my Tier 1 days, my trainees and supervisors use this code base daily
 
 ### Articles and Tags:
 > * **CMD Article** -- typically copy-paste execution, typically contains multiple commands in a single string.
