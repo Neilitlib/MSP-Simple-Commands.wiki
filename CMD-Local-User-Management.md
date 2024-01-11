@@ -10,7 +10,7 @@
 * Format: `net user DesiredUsername DesiredPassword /add && net localgroup administrators /add DesiredUsername`
 * Example: `net user MspAdmin MasterPA55 /add && net localgroup administrators /add MspAdmin`
 
-### Change an existing local user's password
+### Change an existing local user or local admin password
 > CLI
 
 * Format: `net user ExistingUsername NewPassword`
