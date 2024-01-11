@@ -7,6 +7,7 @@
    * For Tier 1 Technicians that have Powershell/Command Line capable Vendor-Ware (ConnectWise/Ninja RMM/Etc)
    * You'll learn how to manage the environment, not the Vendor-Ware, so you can work Any-Ware! _(ba-dum-ching)_
    * You'll learn to leverage available tools to make custom commands for your environments
+   * Assumes technician has knowledge of how to run Powershell or Command Prompt as an administrator
 
 
 # Articles and Tags:
