@@ -1,3 +1,7 @@
+* Should be run on a Windows 10 PC to prevent accidental upgrade to Windows 11
+* Less likely to be an issue in most environments unless the user has local admin rights
+* CAUTION, if run on a Windows 11 PC, it will set the Target Release Version to Windows 11 22H2
+
 > CLI
 * `reg add HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate /v TargetReleaseversion /t REG_DWORD /d 1`
 * `reg add HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate /v TargetReleaseversionInfo /t REG_SZ /d 22H2`
