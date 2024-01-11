@@ -4,9 +4,9 @@
 ### Mailbox Access & SendAs Permissions
 > PS
 
-`Import-Module AzureAD; Connect-AzureAD`
+1. `Import-Module AzureAD; Connect-AzureAD`
 
-`Add-MailboxPermission -Identity "Mailbox@Domain.COM" -User "User@Domain.COM" -AccessRights FullAccess -InheritanceType All -AutoMapping:$true; Add-RecipientPermission "Mailbox@Domain.COM" -Trustee "User@Domain.COM" -AccessRights SendAs; Disconnect-AzureAD`
+2. `Add-MailboxPermission -Identity "Mailbox@Domain.COM" -User "User@Domain.COM" -AccessRights FullAccess -InheritanceType All -AutoMapping:$true; Add-RecipientPermission "Mailbox@Domain.COM" -Trustee "User@Domain.COM" -AccessRights SendAs; Disconnect-AzureAD`
 
 > Change _**both**_ instances of `Mailbox@Domain.COM` to the inbox you want your target user to access
 
