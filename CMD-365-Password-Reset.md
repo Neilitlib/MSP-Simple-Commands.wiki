@@ -4,9 +4,9 @@
 ### Set Specific Password
 > PS
 
-`Import-Module AzureAD; Connect-AzureAD`
+1. `Import-Module AzureAD; Connect-AzureAD`
 
-`$securePassword = ConvertTo-SecureString "TypePASSWORDhere" -AsPlainText -Force; Set-AzureADUserPassword -ObjectId 'User@Domain.COM' -Password $securePassword; Write-Output "The specified password has been set"; Disconnect-AzureAD`
+2. `$securePassword = ConvertTo-SecureString "TypePASSWORDhere" -AsPlainText -Force; Set-AzureADUserPassword -ObjectId 'User@Domain.COM' -Password $securePassword; Write-Output "The specified password has been set"; Disconnect-AzureAD`
 
 > Replace `TypePASSWORDhere` with the desired password (must meet complexity requirements)
 
