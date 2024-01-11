@@ -14,7 +14,7 @@
 * Example: `net user John Welcome2`
 * Example: `net user MspAdmin W00Tpass`
 
-### Disable local user/admin
+### Disable a local user/admin
 > CLI
 * Format: `net user ExistingUsername /active:no`
 * Example: `net user John /active:no`
