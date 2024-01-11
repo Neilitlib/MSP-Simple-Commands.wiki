@@ -1,17 +1,17 @@
-### Pre-Requisite Steps:
+### Pre-Requisite Steps
 > PS 
-1. `Set-ExecutionPolicy RemoteSigned -Force; Install-PackageProvider -Name NuGet -RequiredVersion 2.8.5.201 -Force; Install-Module -Name AzureAD -Force`
-2. `Import-Module AzureAD; Connect-AzureAD`
-3. Login with your credentials in the pop-up browser window
+> 1. `Set-ExecutionPolicy RemoteSigned -Force; Install-PackageProvider -Name NuGet -RequiredVersion 2.8.5.201 -Force; Install-Module -Name AzureAD -Force`
+> 2. `Import-Module AzureAD; Connect-AzureAD`
+> 3. Login with your credentials in the pop-up browser window
 
-### Reset Password to Specified
+### Set Specific Password
 > PS
 
-`$password = "TypePASSWORDhere"; Set-AzureADUserPassword -ObjectId 'User@Domain.COM' -Password $password; Write-Output "$password"; Disconnect-AzureAD`
+`$securePassword = ConvertTo-SecureString "TypePASSWORDhere" -AsPlainText -Force; Set-AzureADUserPassword -ObjectId 'User@Domain.COM' -Password $securePassword; Write-Output "The specified password has been set"; Disconnect-AzureAD`
 
-> Please replace _TypePASSWORDhere_ with the desired password, and _User@Domain.COM_ with the target user's address
+> Please replace _TypePASSWORDhere_ with the desired password (must meet complexity requirements), and _User@Domain.COM_ with the target user's address
 
-### Reset Password to Random (Xxx####) & Display In Console as Output
+### Set Random Password & Display On Screen
 > PS
 
 `$randomPassword = (Get-Random -InputObject ([char[]]"ABCDEFGHIJKLMNOPQRSTUVWXYZ")) + ((Get-Random -InputObject ([char[]]"abcdefghijklmnopqrstuvwxyz") -Count 2) -join "") + ((Get-Random -InputObject ([char[]]"0123456789") -Count 5) -join ""); $newPassword = ConvertTo-SecureString $randomPassword -AsPlainText -Force; Set-AzureADUserPassword -ObjectId 'User@Domain.COM' -Password $newPassword; Write-Output "$randomPassword"; Disconnect-AzureAD`
