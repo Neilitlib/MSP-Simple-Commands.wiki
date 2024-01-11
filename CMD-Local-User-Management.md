@@ -8,4 +8,4 @@
 > CLI
 
 * Format: `net user DesiredUsername DesiredPassword /add && net localgroup administrators /add DesiredUsername`
-* Example: `net user mspadmin MasterPA55 /add && net localgroup administrators /add mspadmin`
+* Example: `net user MspAdmin MasterPA55 /add && net localgroup administrators /add MspAdmin`
