@@ -4,18 +4,22 @@
 ### Set Specific Password
 > PS
 
+`Import-Module AzureAD; Connect-AzureAD`
+
 `$securePassword = ConvertTo-SecureString "TypePASSWORDhere" -AsPlainText -Force; Set-AzureADUserPassword -ObjectId 'User@Domain.COM' -Password $securePassword; Write-Output "The specified password has been set"; Disconnect-AzureAD`
 
-> Replace _TypePASSWORDhere_ with the desired password (must meet complexity requirements)
+> Replace `TypePASSWORDhere` with the desired password (must meet complexity requirements)
 
-> Replace _User@Domain.COM_ with the target user's address
+> Replace `User@Domain.COM` with the target user's address
 
 ### Set Random Password & Display On Screen
 > PS
 
+`Import-Module AzureAD; Connect-AzureAD`
+
 `$randomPassword = (Get-Random -InputObject ([char[]]"ABCDEFGHIJKLMNOPQRSTUVWXYZ")) + ((Get-Random -InputObject ([char[]]"abcdefghijklmnopqrstuvwxyz") -Count 2) -join "") + ((Get-Random -InputObject ([char[]]"0123456789") -Count 5) -join ""); $newPassword = ConvertTo-SecureString $randomPassword -AsPlainText -Force; Set-AzureADUserPassword -ObjectId 'User@Domain.COM' -Password $newPassword; Write-Output "$randomPassword"; Disconnect-AzureAD`
 
-> Replace _User@Domain.COM_ with the target user's address
+> Replace `User@Domain.COM` with the target user's address
 
 ***
 This PowerShell script performs the following actions:
