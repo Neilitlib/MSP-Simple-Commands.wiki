@@ -1,4 +1,4 @@
-# Welcome to the MSP-Simple-Shell-Commands wiki!
+# Welcome to the MSP-Simple-Commands wiki!
 
 * For Tier 1 Technicians working at MSPs, that have Powershell/Command Line capable Vendor-Ware (ConnectWise/Ninja RMM/Etc)
 * You'll learn how to manage the environment, not the Vendor-Ware, so you can work Any-Ware! _(ba-dum-ching)_
