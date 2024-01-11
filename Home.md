@@ -2,14 +2,17 @@
 
 * For Tier 1 Technicians working at MSPs, that have Powershell/Command Line capable Vendor-Ware (ConnectWise/Ninja RMM/Etc)
 * You'll learn how to manage the environment, not the Vendor-Ware, so you can work Any-Ware! _(ba-dum-ching)_
+* I'll teach you my methods for coding with **ZERO** PowerShell knowledge, and with repetition, you will learn basic scripting.
+* This is my daily-use script library in my current MSP role as of Jan 2024.
+* By most standards I am an amateur and welcome feedback, but this is to demonstrate Tier 1's **CAN** do powershell!
+
+### Articles and Tags:
 > * **CMD** Article = single line of code, typically copy-paste execution, typically contains multiple commands in a single string.
 > * **Guide** Article = multiple lines of code, typically copy-paste execution, typically contains multiple commands in a step-by-step format.
-> * **PS** or **CLI** Tag= Powershell Code or Command Line Interface code, run as administrator.
-### * I am 100% an amateur at Powershell and welcome feedback, but that's the point, Tier 1's CAN do Powershell!
-### * I use these codes daily in my current role, I am the only one crafting scripts for our MSP.
-### * Use this codebase at your own risk & start small with any testing.
-### * Use the Windows Sandbox feature (google this) if you lack a Lab Environment.
+> * **PS** or **CLI** Tag = Powershell Code or Command Line Interface code, run all code as administrator or in an administrator PS/CLI console.
 
+##### * Use this codebase at your own risk & start small with any testing.
+##### * Use the Windows Sandbox feature (google this) if you lack a Lab Environment.
 # _**Remember:** Never break more PCs than you are capable of fixing in a single day._
 
 
