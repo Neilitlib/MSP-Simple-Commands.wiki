@@ -12,7 +12,7 @@
 # Articles and Tags:
    * **CMD Article** -- typically copy-paste execution, typically contains multiple commands in a single string
    * **Guide Article** -- multiple lines of code, typically copy-paste execution, typically contain multiple commands in a step-by-step format
-     > **PS** or **CLI** Tag -- Powershell or Command Line Interface code, run all code as Administrator or in an x64 Administrator PS/CLI console
+     > **PS** or **CLI** Tag -- **Powershell** or **Command Line Interface** code, run all code as Administrator or in an x64 Administrator PS/CLI console
 
 
 ##### * Use this codebase at your own risk & start small with any testing.
