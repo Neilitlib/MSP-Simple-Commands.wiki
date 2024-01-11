@@ -16,3 +16,12 @@
 * Format: `net user ExistingUsername NewPassword`
 * Example: `net user John Welcome2`
 * Example: `net user MspAdmin W00Tpass`
+
+### Disable local user/admin
+> CLI
+
+* Format: `net user ExistingUsername /active:no`
+* Example: `net user John /active:no`
+* Example: `net user MspAdmin /active:no`
+
+net user USERNAME /active:no
