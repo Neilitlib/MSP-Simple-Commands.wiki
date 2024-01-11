@@ -5,6 +5,7 @@
 * You'll learn how to manage the environment, not the Vendor-Ware, so you can work Any-Ware! _(ba-dum-ching)_
 * You'll learn to leverage available tools to make custom commands for your environments
 * While I am well beyond my Tier 1 days, my trainees and supervisors use this code base daily
+   * This repository was built using the techniques described below
 
 ### Articles and Tags:
 > * **CMD Article** -- typically copy-paste execution, typically contains multiple commands in a single string.
