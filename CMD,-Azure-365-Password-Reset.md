@@ -1,8 +1,5 @@
 ### Pre-Requisite Steps
-> PS 
-> 1. `Set-ExecutionPolicy RemoteSigned -Force; Install-PackageProvider -Name NuGet -RequiredVersion 2.8.5.201 -Force; Install-Module -Name AzureAD -Force`
-> 2. `Import-Module AzureAD; Connect-AzureAD`
-> 3. Login with your credentials in the pop-up browser window
+(https://github.com/Neilitlib/MSP-Simple-Shell-Commands/wiki/GUIDE,-Azure-365-PS-Pre%E2%80%90Requisites)
 
 ### Set Specific Password
 > PS
