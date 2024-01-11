@@ -37,5 +37,7 @@ _**You need ZERO Knowledge in Powershell or Command Line to make a difference!**
 * Google it, someone else likely needed or posted similar code
 * Make A.I. craft it for you
    * Your MSP likely uses Office365 which gives you access to Chat-GPTv4 through Bing
+
 * Join a Technical Community and seek help from fellow professionals. I recommend MSP Geek's Discord
-    https://discord.com/servers/mspgeek-801971115013963818
+
+   * https://discord.com/servers/mspgeek-801971115013963818
