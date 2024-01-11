@@ -1,5 +1,5 @@
 ### Pre-Requisite Steps
-(https://github.com/Neilitlib/MSP-Simple-Shell-Commands/wiki/GUIDE,-Azure-365-PS-Prerequisites)
+(https://github.com/Neilitlib/MSP-Simple-Shell-Commands/wiki/GUIDE-Azure-365-PS-Prerequisites)
 
 ### Set Specific Password
 > PS
