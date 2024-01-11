@@ -20,7 +20,7 @@
 
 ***
 This PowerShell script performs the following actions:
-1. **Generates a random password**: The `$randomPassword` variable is assigned a string that consists of:
+1. **Generates a random password in the Xxx##### format**: The `$randomPassword` variable is assigned a string that consists of:
    - One randomly chosen uppercase letter from A to Z.
    - Two randomly chosen lowercase letters from a to z.
    - Five randomly chosen digits from 0 to 9.
