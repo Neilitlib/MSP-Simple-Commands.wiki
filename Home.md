@@ -28,7 +28,7 @@
 
 ***
 
-# ZERO Knowledge Coding but Immediate Technical Impact
+# ZERO Knowledge but Immediate Results
 _**You need ZERO Knowledge in Powershell or Command Line to be effective!**_
 * Google it, someone else likely needed or posted similar code
 * Make A.I. craft it for you, **Office365 gives you access to Chat-GPTv4 through bing.com**
