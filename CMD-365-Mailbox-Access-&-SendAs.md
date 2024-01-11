@@ -1,5 +1,5 @@
 ### Prerequisite Steps
-(https://github.com/Neilitlib/MSP-Simple-Shell-Commands/wiki/GUIDE-Azure-365-PS-Prerequisites)
+(https://github.com/Neilitlib/MSP-Simple-Commands/wiki/GUIDE-365-PowerShell-Prerequisites)
 
 ### Mailbox Access & SendAs Permissions
 > PS
