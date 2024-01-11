@@ -16,46 +16,16 @@
 
 `$randomPassword = (Get-Random -InputObject ([char[]]"ABCDEFGHIJKLMNOPQRSTUVWXYZ")) + ((Get-Random -InputObject ([char[]]"abcdefghijklmnopqrstuvwxyz") -Count 2) -join "") + ((Get-Random -InputObject ([char[]]"0123456789") -Count 5) -join ""); $newPassword = ConvertTo-SecureString $randomPassword -AsPlainText -Force; Set-AzureADUserPassword -ObjectId 'User@Domain.COM' -Password $newPassword; Write-Output "$randomPassword"; Disconnect-AzureAD`
 
+> Please replace _User@Domain.COM_ with the target user's address
+
 ***
-This script is written in PowerShell and it does the following:
-1. Generates a random password:
-    - The password starts with a random uppercase letter from A-Z.
-    - Then, it adds two random lowercase letters from a-z.
-    - Finally, it adds five random digits from 0-9.
-2. Converts the generated password to a secure string.
-3. Sets the password for a user in Azure Active Directory (Azure AD) with the Object ID 'User@Domain.COM'.
-4. Outputs the generated password.
-5. Disconnects from Azure AD.
-
-Please replace 'User@Domain.COM' with the actual user's Object ID. Also, ensure you have the necessary permissions to change the user's password in Azure AD. Always handle passwords with care to ensure security. 
-
-Here's the breakdown of the script:
-
-```powershell
-$randomPassword = (Get-Random -InputObject ([char[]]"ABCDEFGHIJKLMNOPQRSTUVWXYZ")) + ((Get-Random -InputObject ([char[]]"abcdefghijklmnopqrstuvwxyz") -Count 2) -join "") + ((Get-Random -InputObject ([char[]]"0123456789") -Count 5) -join "")
-```
-This line generates a random password. It first selects a random uppercase letter, then two lowercase letters, and finally five digits.
-
-```powershell
-$newPassword = ConvertTo-SecureString $randomPassword -AsPlainText -Force
-```
-This line converts the plaintext password into a secure string.
-
-```powershell
-Set-AzureADUserPassword -ObjectId 'User@Domain.COM' -Password $newPassword
-```
-This line sets the new password for the Azure AD user with the Object ID 'User@Domain.COM'.
-
-```powershell
-Write-Output "`n$randomPassword`n"
-```
-This line outputs the new password.
-
-```powershell
-Disconnect-AzureAD
-```
-This line disconnects from Azure AD.
-
-Remember to handle passwords securely and responsibly.
-
-
+This PowerShell script performs the following actions:
+1. **Generates a random password**: The `$randomPassword` variable is assigned a string that consists of:
+   - One randomly chosen uppercase letter from A to Z.
+   - Two randomly chosen lowercase letters from a to z.
+   - Five randomly chosen digits from 0 to 9.
+   The resulting string is a random mix of one uppercase letter, two lowercase letters, and five digits.
+2. **Converts the random password to a SecureString**: The `$newPassword` variable is assigned the value of `$randomPassword` converted to a `SecureString` object. This is done using the `ConvertTo-SecureString` cmdlet with `-AsPlainText` and `-Force` parameters.
+3. **Sets the password for an Azure AD user**: The `Set-AzureADUserPassword` cmdlet is used to set the password of the Azure AD user with the object ID 'User@Domain.COM' to the value of `$newPassword`.
+4. **Outputs the random password**: The `Write-Output` cmdlet is used to print the value of `$randomPassword` to the console. This is the plaintext version of the password that was set for the Azure AD user.
+5. **Disconnects from Azure AD**: The `Disconnect-AzureAD` cmdlet is used to terminate the current session with Azure AD.
