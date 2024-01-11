@@ -1,28 +1,18 @@
 * Clears up disk space
-* _**Both of these commands do the same thing**_ but you and run them in either PS or CLI
-* Typically has no adverse effects in production environments, other than what is described in the summary below
+* Typically has no adverse effects in production environments, other than what is described in the summary below the string.
 
 > PS
 
-`Remove-Item -recurse -force "C:\Windows\Prefetch\*"; Remove-Item -recurse -force "C:\Windows\Temp\*"; Remove-Item -recurse -force "C:\Windows\Logs\CBS\*"; Remove-Item -recurse -force "C:\Users\*\AppData\Roaming\Microsoft\Windows\Recent Items\*"`
+`Remove-Item -Path 'C:\Windows\Prefetch\*' -Recurse -Force -ErrorAction SilentlyContinue -Verbose; Remove-Item -Path 'C:\Windows\Temp\*' -Recurse -Force -ErrorAction SilentlyContinue -Verbose; Remove-Item -Path 'C:\Windows\Logs\CBS\*' -Recurse -Force -ErrorAction SilentlyContinue -Verbose; Remove-Item -Path 'C:\Users\*\AppData\Roaming\Microsoft\Windows\Recent Items\*' -Recurse -Force -ErrorAction SilentlyContinue -Verbose`
+
 
 ***
-This PowerShell command performs the following actions:
-1. `Remove-Item -recurse -force "C:\Windows\Prefetch\*"`: This deletes all files in the `Prefetch` folder of your Windows system, which is used to speed up the boot process and start applications more quickly.
-2. `Remove-Item -recurse -force "C:\Windows\Temp\*"`: This deletes all files in the `Temp` folder of your Windows system, which is used by the system and some programs to store temporary files.
-3. `Remove-Item -recurse -force "C:\Windows\Logs\CBS\*"`: This deletes all files in the `CBS` (Component-Based Servicing) log folder of your Windows system, which contains logs that help diagnose issues related to components of the Windows operating system.
-4. `Remove-Item -recurse -force "C:\Users\*\AppData\Roaming\Microsoft\Windows\Recent Items\*"`: This deletes all files in the `Recent Items` folder for all users on your Windows system, which is a system folder that contains shortcuts to the most recently used files.
-* In summary, this command is used to clear certain system and user-specific files from your computer. Please be aware that while none of these actions should cause permanent damage to your system, they may have temporary effects such as slowing down your system (due to clearing Prefetch), causing programs to recreate temporary files (due to clearing Temp), losing troubleshooting information (due to clearing CBS logs), and losing quick access to recent items (due to clearing Recent Items). Always make sure you understand the implications of a command before running it.
+The command you provided is a sequence of `Remove-Item` commands in PowerShell, each separated by a semicolon (`;`). Here's what each command does:
+1. `Remove-Item -Path 'C:\Windows\Prefetch\*' -Recurse -Force -ErrorAction SilentlyContinue -Verbose`: This command deletes all files in the `Prefetch` folder. The Prefetch folder is a component of Windows that helps to speed up the Windows boot process and start applications faster.
+2. `Remove-Item -Path 'C:\Windows\Temp\*' -Recurse -Force -ErrorAction SilentlyContinue -Verbose`: This command deletes all files in the `Temp` folder. The Temp folder is used by the operating system and applications to store temporary files.
+3. `Remove-Item -Path 'C:\Windows\Logs\CBS\*' -Recurse -Force -ErrorAction SilentlyContinue -Verbose`: This command deletes all files in the `CBS` log folder. The CBS log records component-based servicing activities in Windows.
+4. `Remove-Item -Path 'C:\Users\*\AppData\Roaming\Microsoft\Windows\Recent Items\*' -Recurse -Force -ErrorAction SilentlyContinue -Verbose`: This command deletes all files in the `Recent Items` folder for all users. The Recent Items folder contains shortcuts to the most recently used files.
 
-> CLI
+In all commands, `-Recurse` means it will remove items from all child directories recursively, `-Force` forces the command to run without asking for user confirmation, `-ErrorAction SilentlyContinue` suppresses error messages, and `-Verbose` displays detailed information about the operation being executed.
 
-`powershell.exe -command "start-process powershell.exe -verb runas -argumentlist \"-executionpolicy bypass -noexit -command Remove-Item -recurse -force "C:\Windows\Prefetch\*""" &&powershell.exe -command "start-process powershell.exe -verb runas -argumentlist \"-executionpolicy bypass -noexit -command Remove-Item -recurse -force "C:\Windows\Temp\*""" && powershell.exe -command "start-process powershell.exe -verb runas -argumentlist \"-executionpolicy bypass -noexit -command Remove-Item -recurse -force "C:\Windows\Logs\CBS\*""" && powershell.exe -command "start-process powershell.exe -verb runas -argumentlist \"-executionpolicy bypass -noexit -command Remove-Item -recurse -force "C:\Users\*\AppData\Roaming\Microsoft\Windows\Recent Items\*""" `
-
-***
-This command is a combination of four separate commands, each of which starts a new instance of PowerShell with elevated privileges (administrator rights) and executes a `Remove-Item` command to delete files from a specific directory. Here's what each command does:
-1. `powershell.exe -command "start-process powershell.exe -verb runas -argumentlist \"-executionpolicy bypass -noexit -command Remove-Item -recurse -force "C:\Windows\Prefetch\*\""`: This command deletes all files in the `Prefetch` folder of your Windows system, which is used to speed up the boot process and start applications more quickly.
-2. `powershell.exe -command "start-process powershell.exe -verb runas -argumentlist \"-executionpolicy bypass -noexit -command Remove-Item -recurse -force "C:\Windows\Temp\*\""`: This command deletes all files in the `Temp` folder of your Windows system, which is used by the system and some programs to store temporary files.
-3. `powershell.exe -command "start-process powershell.exe -verb runas -argumentlist \"-executionpolicy bypass -noexit -command Remove-Item -recurse -force "C:\Windows\Logs\CBS\*\""`: This command deletes all files in the `CBS` (Component-Based Servicing) log folder of your Windows system, which contains logs that help diagnose issues related to components of the Windows operating system.
-4. `powershell.exe -command "start-process powershell.exe -verb runas -argumentlist \"-executionpolicy bypass -noexit -command Remove-Item -recurse -force "C:\Users\*\AppData\Roaming\Microsoft\Windows\Recent Items\*\""`: This command deletes all files in the `Recent Items` folder for all users on your Windows system, which is a system folder that contains shortcuts to the most recently used files.
-* The `&&` between each command means that the next command will only be executed if the previous command completed successfully.
-* Please be aware that while none of these actions should cause permanent damage to your system, they may have temporary effects such as slowing down your system (due to clearing Prefetch), causing programs to recreate temporary files (due to clearing Temp), losing troubleshooting information (due to clearing CBS logs), and losing quick access to recent items (due to clearing Recent Items). Always make sure you understand the implications of a command before running it. If you're unsure, it's best to seek advice from a professional or refrain from running the command. Also, remember to have a backup of your important data.
+Please be aware that these operations might cause data loss and should be performed with caution. Always ensure you have a backup of important data. Also, running scripts with `-ErrorAction SilentlyContinue` can be a risk if the script content is not trusted or if you want to be informed of any errors that occur during execution.
