@@ -33,5 +33,6 @@ _**You need ZERO Knowledge in Powershell or Command Line to be effective!**_
 * Google it, someone else likely needed or posted similar code
 * Make A.I. craft it for you, **Office365 gives you access to Chat-GPTv4 through bing.com**
 * Cobble together code from various sources if you have to
-* Join a MSP Technical Community and seek help from fellow professionals. Try MSP Geek.
-    https://discord.com/servers/mspgeek-801971115013963818
+* Join a MSP Technical Community and seek help from fellow professionals.
+
+    Recommended: "MSP Geek Discord" https://discord.com/servers/mspgeek-801971115013963818
