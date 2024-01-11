@@ -1,5 +1,7 @@
-* Clears up disk space by deleting the browser cache for all users on a PC
+* Clears up disk space 
+* Deletes the Chrome & Edge browser cache for all users on a PC
 * Doesn't sign users out of their websites
+* Users typically don't realize this code has been executed.
 
 # Chrome:
 > PS
