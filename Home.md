@@ -19,7 +19,7 @@
 
 
 ***
-# Design Philosophy
+# Agile Design Philosophy
 * Your code should be employer non-specific so you can take it with you to your next job or promotion
 * Use place-holder variables such as User@Domain.COM instead of your actual administrator account
 * Expect to spend 2-4 hours on making/researching/combining code for complex issues
@@ -28,11 +28,11 @@
 
 ***
 
-# ZERO Knowledge Coding
+# ZERO Knowledge Coding With Immediate Job Efficacy
 _**You need ZERO Knowledge in Powershell or Command Line to be effective!**_
 * Google it, someone else likely needed or posted similar code
 * Make A.I. craft it for you, **Office365 gives you access to Chat-GPTv4 through bing.com**
 * Cobble together code from various sources if you have to
-* Join a MSP Technical Community and seek help from fellow professionals.
+* Join a Technical Community and seek help from fellow professionals. I recommend MSP Geek's Discord.
 
-    Recommended: "MSP Geek Discord" https://discord.com/servers/mspgeek-801971115013963818
+    https://discord.com/servers/mspgeek-801971115013963818
