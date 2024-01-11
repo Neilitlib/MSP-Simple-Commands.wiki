@@ -3,7 +3,7 @@
 
 > PS
 
-`Remove-Item -Path 'C:\Windows\Prefetch\*' -Recurse -Force -ErrorAction SilentlyContinue -Verbose; Remove-Item -Path 'C:\Windows\Temp\*' -Recurse -Force -ErrorAction SilentlyContinue -Verbose; Remove-Item -Path 'C:\Windows\Logs\CBS\*' -Recurse -Force -ErrorAction SilentlyContinue -Verbose; Remove-Item -Path 'C:\Users\*\AppData\Roaming\Microsoft\Windows\Recent Items\*' -Recurse -Force -ErrorAction SilentlyContinue -Verbose`
+`Remove-Item -path 'C:\Windows\Prefetch\*' -Recurse -Force -ErrorAction Continue -Verbose; Remove-Item -path 'C:\Windows\Temp\*' -Recurse -Force -ErrorAction Continue -Verbose; Remove-Item -path 'C:\Windows\Logs\CBS\*' -Recurse -Force -ErrorAction Continue -Verbose; Remove-Item -path 'C:\Users\*\AppData\Roaming\Microsoft\Windows\Recent Items\*' -Recurse -Force -ErrorAction Continue -Verbose`
 
 
 ***
