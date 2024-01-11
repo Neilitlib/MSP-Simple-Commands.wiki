@@ -5,10 +5,12 @@
 
 # Chrome:
 > PS
+
 `Remove-Item -Path 'C:\Users\*\AppData\Local\Google\Chrome\User Data\Default\Cache\*' -Recurse -Force -ErrorAction Continue -Verbose`
 
 # Edge:
 > PS
+
 `Remove-Item -Path 'C:\Users\*\AppData\Local\Microsoft\Edge\User Data\Default\Cache\*' -Recurse -Force -ErrorAction Continue -Verbose`
 
 ***
