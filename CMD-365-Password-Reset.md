@@ -27,7 +27,6 @@ This PowerShell script performs the following actions:
    - One randomly chosen uppercase letter from A to Z.
    - Two randomly chosen lowercase letters from a to z.
    - Five randomly chosen digits from 0 to 9.
-   The resulting string is a random mix of one uppercase letter, two lowercase letters, and five digits.
 2. **Converts the random password to a SecureString**: The `$newPassword` variable is assigned the value of `$randomPassword` converted to a `SecureString` object. This is done using the `ConvertTo-SecureString` cmdlet with `-AsPlainText` and `-Force` parameters.
 3. **Sets the password for an Azure AD user**: The `Set-AzureADUserPassword` cmdlet is used to set the password of the Azure AD user with the object ID 'User@Domain.COM' to the value of `$newPassword`.
 4. **Outputs the random password**: The `Write-Output` cmdlet is used to print the value of `$randomPassword` to the console. This is the plaintext version of the password that was set for the Azure AD user.
