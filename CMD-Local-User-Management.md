@@ -1,12 +1,11 @@
 ### Create local user 
 > CLI
-> `net user DesiredUsername DesiredPassword /add`
 
-* EX: `net user John Welcome1 /add`
+* Format: `net user DesiredUsername DesiredPassword /add`
+* Example: `net user John Welcome1 /add`
 
 ### Create local admin
 > CLI
 
-`net user _DesiredUsername_ _DesiredPassword_ /add && net localgroup administrators /add _DesiredUsername_`
-
-* EX: `net user John Welcome1 /add && 
+* Format: `net user DesiredUsername DesiredPassword /add && net localgroup administrators /add DesiredUsername`
+* Example: `net user mspadmin MasterPA55 /add && net localgroup administrators /add mspadmin`
