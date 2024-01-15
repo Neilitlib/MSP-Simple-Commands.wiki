@@ -16,9 +16,10 @@
      > **PS** or **CLI** Tag -- **Powershell** or **Command Line Interface** code, run all code as Administrator or in an x64 Administrator PS/CLI console
 
 
+
+# _**Remember:** Never break more PCs than you are capable of fixing in a single day._
 ##### * Use this codebase at your own risk & start small with any testing.
 ##### * Use the Windows Sandbox feature (google this) if you lack a Lab Environment.
-# _**Remember:** Never break more PCs than you are capable of fixing in a single day._
 
 ***
 ***
