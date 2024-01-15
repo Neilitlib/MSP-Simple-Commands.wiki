@@ -1,6 +1,9 @@
 ### Prerequisite Steps
 (https://github.com/Neilitlib/MSP-Simple-Commands/wiki/GUIDE-365-PowerShell-Prerequisites)
 
+* Leagues faster than the Azure or 365 Web User Interface
+* Very useful for making large numbers of changes
+
 ### Mailbox Access & SendAs Permissions
 > PS
 
