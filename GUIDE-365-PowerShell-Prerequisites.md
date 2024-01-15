@@ -11,4 +11,4 @@
 4. When you `Connect-AzureAD` or `Connect-ExchangeOnline` simply login within the popup window.
 
 # --_**When done working, ALWAYS**_-- 
-# `Disconnect-AzureAD` & `Disconnect-ExchangeOnline`
+# `Disconnect-AzureAD` and/or `Disconnect-ExchangeOnline`
