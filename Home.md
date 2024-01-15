@@ -3,7 +3,7 @@
 * While I am well beyond my Tier 1 days, my trainees, fellow employees _and supervisors_ use this code base
    * This repository was built by me using the techniques described below
 
-* This is a Proof-Of-Concept that ANY new technician can make & leverage code on Day 1 of Employment and have an immediate impact
+* This is a Proof-Of-Concept that ANY new technician can make & leverage code on Day 1 of Employment and have an immediate impact with ZERO prior knowledge or experience
    * For Tier 1 Technicians that have Powershell/Command Line capable Vendor-Ware (ConnectWise/Ninja RMM/Etc)
    * You'll learn how to manage the environment, not the Vendor-Ware, so you can work Any-Ware! _(ba-dum-ching)_
    * You'll learn to leverage available tools to make custom commands for your environments
