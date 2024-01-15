@@ -8,7 +8,7 @@
 1. `Set-ExecutionPolicy RemoteSigned -Force; Install-PackageProvider -Name NuGet -RequiredVersion 2.8.5.201 -Force` 
 2. `Install-Module -Name AzureAD -Force`
 3. `Install-Module -Name ExchangeOnlineManagement -Force`
-4. When you `Connect-AzureAD` or `Connect-ExchangeOnline` simply login as normal in the popup.
+4. When you `Connect-AzureAD` or `Connect-ExchangeOnline` simply login within the popup window.
 
 # --_**When done working, ALWAYS**_-- 
 # `Disconnect-AzureAD` & `Disconnect-ExchangeOnline`
