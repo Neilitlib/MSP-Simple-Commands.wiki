@@ -23,6 +23,7 @@
 
 ***
 ***
+***
 # Agile Design Philosophy
 > Learn by doing!
 * Your code should be employer non-specific so you can take it with you to your next job or promotion
