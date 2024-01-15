@@ -8,9 +8,9 @@
 
 2. `Add-MailboxPermission -Identity "Mailbox@Domain.COM" -User "User@Domain.COM" -AccessRights FullAccess -InheritanceType All -AutoMapping:$true; Add-RecipientPermission "Mailbox@Domain.COM" -Trustee "User@Domain.COM" -AccessRights SendAs -Confirm:$false; Disconnect-AzureAD`
 
-> Change _**both**_ instances of `Mailbox@Domain.COM` to the inbox you want your target user to access
+> Change _**both**_ instances of `Mailbox@Domain.COM` to the inbox you want your target user to access & send as
 
-> Change _**both**_ instances of `User@Domain.COM` to the target user that needs access
+> Change _**both**_ instances of `User@Domain.COM` to the target user that needs access & send as capability
 
  ***
 These commands together grant full access to a mailbox and allow the user to send messages as the mailbox:
