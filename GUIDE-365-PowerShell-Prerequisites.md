@@ -9,6 +9,6 @@
 2. `Install-Module -Name AzureAD -Force`
 3. `Install-Module -Name ExchangeOnlineManagement -Force`
 
-# * --_**ALWAYS**_-- use the `Disconnect-AzureAD` command when you're done working. I typically include this at the end of my strings out of habbit.
+# * --_**ALWAYS**_-- use the `Disconnect-AzureAD` or `Disconnect-ExchangeOnline` commands when you're done working. I typically include this at the end of my strings out of habit.
 
 ***
