@@ -8,9 +8,7 @@
 1. `Set-ExecutionPolicy RemoteSigned -Force; Install-PackageProvider -Name NuGet -RequiredVersion 2.8.5.201 -Force; Install-Module -Name AzureAD -Force`
 2. `Import-Module AzureAD; Connect-AzureAD`
 3. Log in to the desired Azure/365 tenant in the pop-up browser window that spawns from using the `Connect-AzureAD` command.
-# * --_**ALWAYS**_-- 
-
-use the `Disconnect-AzureAD` command when you're done working. I typically include this at the end of my strings out of habbit.
+# * --_**ALWAYS**_-- use the `Disconnect-AzureAD` command when you're done working. I typically include this at the end of my strings out of habbit.
 
 ***
 Step 1 performs the following actions:
