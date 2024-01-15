@@ -8,7 +8,7 @@
 1. `Set-ExecutionPolicy RemoteSigned -Force; Install-PackageProvider -Name NuGet -RequiredVersion 2.8.5.201 -Force` 
 2. `Install-Module -Name AzureAD -Force`
 3. `Install-Module -Name ExchangeOnlineManagement -Force`
-4. `Import-Module AzureAD` or `Import-Module ExchangeOnline`
+4. `Import-Module AzureAD` or `Import-Module ExchangeOnlineManagement`
 4. When you `Connect-AzureAD` or `Connect-ExchangeOnline` simply login within the pop-up window.
 
 # --_**When done working, ALWAYS**_-- 
