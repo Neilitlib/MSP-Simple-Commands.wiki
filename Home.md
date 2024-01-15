@@ -1,7 +1,7 @@
 # Welcome to the MSP-Simple-Commands wiki!
 
-* While I am well beyond my Tier 1 days, my trainees, fellow employees _and supervisors_ use this code base daily
-   * This repository was built using the techniques described below
+* While I am well beyond my Tier 1 days, my trainees, fellow employees _and supervisors_ use this code base
+   * This repository was built by me using the techniques described below
 
 * This is a Proof-Of-Concept that ANY new technician can make & leverage code on Day 1 of Employment and have an immediate impact
    * For Tier 1 Technicians that have Powershell/Command Line capable Vendor-Ware (ConnectWise/Ninja RMM/Etc)
