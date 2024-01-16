@@ -36,7 +36,7 @@
 
 ***
 
-# ZERO Knowledge but Immediate Impact
+# ZERO Knowledge With Immediate Impact
 _**You need ZERO Knowledge in Powershell or Command Line to make a difference!**_
 > "Hey Jeeves, write me a script that clears temporary browser files across multiple users for Chrome and Edge and also clears temporary windows files."
 * Google it, someone else likely needed or posted similar code
