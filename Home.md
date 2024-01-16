@@ -43,6 +43,6 @@ _**You need ZERO Knowledge in Powershell or Command Line to make a difference!**
 * Make A.I. craft it for you
    * Your MSP likely uses Office365 which gives you access to Chat-GPT v4 through Bing if accessed through Edge
 
-* Join a Technical Community and seek help from fellow professionals. I recommend MSP Geek's Discord
+* Join a Technical Community and seek help from fellow professionals. I recommend MSP Geek's Discord:
 
    * https://discord.com/servers/mspgeek-801971115013963818
