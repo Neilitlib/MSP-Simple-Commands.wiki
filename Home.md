@@ -24,7 +24,7 @@
 ***
 ***
 ***
-# Agile Design Philosophy & Hands-On Knowledge
+# Agile Design Philosophy & Hands-On Practice
 > Learn by doing, use it anywhere!
 * Your code should be employer non-specific so you can take it with you to your next job or promotion
 * Your code should be customer non-specific to work across multiple environments
