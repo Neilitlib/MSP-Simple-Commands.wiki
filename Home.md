@@ -38,9 +38,9 @@
 
 # ZERO Knowledge With Immediate Impact
 _**You need ZERO Knowledge in Powershell or Command Line to make a difference!**_
-> "Hey Jeeves, write me a script that clears temporary browser files across multiple users for Chrome and Edge and also clears temporary windows files."
+> "Hey ~Siri~, write me a script that clears temporary browser files across multiple users for Chrome and Edge and also clears temporary windows files."
 * Google it, someone else likely needed or posted similar code
-* Make A.I. craft it for you
+* Make your tools craft it for you
    * Your MSP likely uses Office365 which gives you access to Chat-GPT v4 through Bing if accessed through Edge
 
 * Join a Technical Community and seek help from fellow professionals. I recommend MSP Geek's Discord:
