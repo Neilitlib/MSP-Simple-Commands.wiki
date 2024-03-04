@@ -1,11 +1,16 @@
 * Clears up disk space.
 * Deletes Windows OS temporary files
 * Deletes Edge/Chrome Browser caches for all Windows users
+* Empties the recycle bin contents for all users
 * Typically has no adverse effects in production environments
+
 
 > PS
 
-`Remove-Item -path 'C:\Windows\Prefetch\*' -Recurse -Force -ErrorAction Continue -Verbose; Remove-Item -path 'C:\Windows\Temp\*' -Recurse -Force -ErrorAction Continue -Verbose; Remove-Item -path 'C:\Windows\Logs\CBS\*' -Recurse -Force -ErrorAction Continue -Verbose; Remove-Item -path 'C:\Users\*\AppData\Roaming\Microsoft\Windows\Recent Items\*' -Recurse -Force -ErrorAction Continue -Verbose; Remove-Item -Path 'C:\Users\*\AppData\Local\Google\Chrome\User Data\Default\Cache\*' -Recurse -Force -ErrorAction Continue -Verbose; Remove-Item -Path 'C:\Users\*\AppData\Local\Microsoft\Edge\User Data\Default\Cache\*' -Recurse -Force -ErrorAction Continue -Verbose; Get-ChildItem -Path C:\$Recycle.Bin -Force -Recurse | ForEach-Object { Remove-Item $_.FullName -Force -Recurse }`
+`Remove-Item -path 'C:\Windows\Prefetch\*' -Recurse -Force -ErrorAction Continue -Verbose; Remove-Item -path 'C:\Windows\Temp\*' -Recurse -Force -ErrorAction Continue -Verbose; Remove-Item -path 'C:\Windows\Logs\CBS\*' -Recurse -Force -ErrorAction Continue -Verbose; Remove-Item -path 'C:\Users\*\AppData\Roaming\Microsoft\Windows\Recent Items\*' -Recurse -Force -ErrorAction Continue -Verbose; Remove-Item -Path 'C:\Users\*\AppData\Local\Google\Chrome\User Data\Default\Cache\*' -Recurse -Force -ErrorAction Continue -Verbose; Remove-Item -Path 'C:\Users\*\AppData\Local\Microsoft\Edge\User Data\Default\Cache\*' -Recurse -Force -ErrorAction Continue -Verbose`
+
+`Get-WmiObject Win32_UserProfile | Where-Object { $_.Special -eq $false } | ForEach-Object { $recycleBinPath = Join-Path -Path $_.LocalPath -ChildPath '$Recycle.bin'; Get-ChildItem $recycleBinPath -Force | Remove-Item -Recurse -Force }
+`
 
 
 ***
