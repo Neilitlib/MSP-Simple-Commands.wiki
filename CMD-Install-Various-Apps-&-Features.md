@@ -66,5 +66,5 @@
 ## Teams for Work/School  
 > PS  
 
-`$folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; Get-AppxPackage -Name MicrosoftTeams* | Remove-AppxPackage -AllUsers; Get-AppxProvisionedPackage -Online | Where-Object { $_.PackageName -like "*MicrosoftTeams*" } | Remove-AppxProvisionedPackage -Online -Verbose; Invoke-WebRequest -Uri https://statics.teams.cdn.office.net/production-windows/1.6.00.22378/TeamsSetup.exe -OutFile C:\apps\TeamsSetup.exe; Start-Process -FilePath "C:\apps\TeamsSetup.exe" -ArgumentList "-s" -Wait`
+`Get-AppxPackage -Name MicrosoftTeams* | Remove-AppxPackage -AllUsers; Get-AppxProvisionedPackage -Online | Where-Object { $_.PackageName -like "*MicrosoftTeams*" } | Remove-AppxProvisionedPackage -Online -Verbose; $folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; Invoke-WebRequest -Uri https://statics.teams.cdn.office.net/production-windows/1.6.00.22378/TeamsSetup.exe -OutFile C:\apps\TeamsSetup.exe; Start-Process -FilePath "C:\apps\TeamsSetup.exe" -ArgumentList "-s" -Wait`
 > _The exact address is subject to change depending on the version you need, or simply host your own file on your company website._
