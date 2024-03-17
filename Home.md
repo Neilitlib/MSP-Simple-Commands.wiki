@@ -27,7 +27,7 @@
 > Learn by doing, use it anywhere!
 * Your code should be employer non-specific so you can take it with you to your next job or promotion
 * Your code should be customer non-specific to work across multiple environments
-* Use place-holder variables such as User@Domain.COM instead of your actual administrator account
+* Use place-holder variables such as User@Domain.COM instead of actual accounts
 * Expect to spend 2-4 hours on making/researching/combining code for complex issues
 * Test everything using **Windows Sandbox**, it's an amazing zero-config Virtual Machine built right into Windows
    * It's network capable, deletes everything on close, starts fresh on launch
