@@ -1,5 +1,10 @@
 # Welcome to the MSP-Simple-Commands wiki!
 
+# ۞ Remember ۞ Never break more PCs than you are capable of fixing in a single day.
+##### * Use this codebase at your own risk & start small with any testing.
+##### * Use the Windows Sandbox feature (google this) if you lack a Lab Environment.
+
+
 * While I am well beyond my Tier 1 days, my trainees, fellow employees _and supervisors_ use this code base
    * This repository was built by me using the techniques described below
 
@@ -15,11 +20,6 @@
    * **Guide Article** -- multiple lines of code, typically copy-paste execution, typically contain multiple commands in a step-by-step format
      > **PS** or **CLI** Tag -- **Powershell** or **Command Line Interface** code, run all code as Administrator or in an x64 Administrator PS/CLI console
 
-
-
-# ۞ Remember ۞ Never break more PCs than you are capable of fixing in a single day.
-##### * Use this codebase at your own risk & start small with any testing.
-##### * Use the Windows Sandbox feature (google this) if you lack a Lab Environment.
 
 ***
 ***
