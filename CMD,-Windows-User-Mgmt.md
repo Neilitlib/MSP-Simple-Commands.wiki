@@ -1,28 +1,29 @@
 > PS
-## Unlock Domain Account (ACTIVE DIRECTORY)
-Syntax: `Unlock-ADaccount -Identity UserNameOfAdminOrUser`
+## Unlock/Lock Domain Account (ACTIVE DIRECTORY)
+Syntax: `Unlock-ADaccount -Identity UserNameHere`
 
-Example: `Unlock-ADaccount -Identity ITdomainAdmin`
+Syn: `Lock-ADAccount -Identity UserNameHere`
 
-_Now the IT Domain Admin account is unlocked and you can **GET BACK TO WORK!**_
+Example: `Unlock-ADaccount -Identity ITdomainAdmin` || `Lock-ADAccount -Identity ITdomainAdmin`
+
+_Now the IT Domain Admin account is unlocked || now the IT Domain Admin is sad_ 😒
+
+* Unlock tickets made easy
 
 ***
 
 > CLI
-## Create/Delete
-Syntax:  `net user username password /add`
-
-Example: `net user ITperson SuperSecret /add`
-
-_Now "ITperson" can have a local login with the password "SuperSecret"_
+## Local User - Create/Delete
+Syn:  `net user username password /add`
 
 Syn: `net user username /delete`
 
-Ex: `net user ITperson /delete`
+Ex: `net user ITperson SuperSecret /add` || `net user ITperson /delete`
 
-_Now "ITperson" is sad_ 😒
+_Now "ITperson" can have a local login with the password "SuperSecret" || now "ITperson" is sad_ 😒
 
-## Password Change/Reset
+
+## Local User - Password Reset/Change
 Syn:  `net user username newpassword`
 
 Ex: `net user ITperson PrevPassGotHacked`
@@ -36,22 +37,24 @@ Syn: `net localgroup administrators /add username`
 
 Syn: `net localgroup administrators /delete username`
 
-Ex: `net localgroup administrators /add ITperson` | `/delete ITperson`
+Ex: `net localgroup administrators /add ITperson` || `/delete ITperson`
 
-_Now user "ITperson" was granted admin rights --- had admin rights revoked_
+_Now user "ITperson" was granted admin rights || had admin rights revoked_
 
 #### Grant/Revoke (GROUP)
 Syn: `net localgroup administrators "User Group Name" /add`
 
 Syn: `net localgroup administrators "User Group Name" /delete`
 
-Ex: `net localgroup administrators "domain users" /add` | `"domain users /delete`
+Ex: `net localgroup administrators "domain users" /add` || `"domain users /delete`
 
-_Now all "Domain Users" were granted admin rights --- had admin rights revoked_
+_Now all "Domain Users" were granted admin rights || had admin rights revoked_
 
 #### Grant/Revoke (AZURE EMAIL)
 Syn: `net localgroup administrators /add "AzureAD\employee@company.com"`
 
-Ex: `net localgroup administrators /add "azuread\ITperson@MSPcompany.com"`
+Syn: `net localgroup administrators /delete "AzureAD\employee@company.com"`
 
-_Now if the Azure-bound device is accessed by ITperson@MSPcompany.com then that user will have admin rights_
+Ex: `net localgroup administrators /add "azuread\ITperson@MSPcompany.com"` || `/delete "azuread\ITperson@MSPcompany.com"`
+
+_Now if the Azure-bound device is accessed by ITperson@MSPcompany.com they will have admin rights || won't have admin rights_
