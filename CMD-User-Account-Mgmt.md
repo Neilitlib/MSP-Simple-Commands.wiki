@@ -10,6 +10,17 @@ _Now the IT Domain Admin account is unlocked || now the IT Domain Admin is sad_ 
 
 * Unlock tickets made easy || Employee terminations made easy
 
+## Domain User - Locked Out - Basic List (ACTIVE DIRECTORY)
+`Search-ADAccount -LockedOut | Select-Object -Property SamAccountName`
+![image](https://github.com/Neilitlib/MSP-Simple-Commands/assets/156208958/e1b4b462-3c58-49db-be8f-1fb81c2e9d42)
+
+
+## Domain User - Locked Out - Highly Detailed List (ACTIVE DIRECTORY)
+`Search-ADAccount -LockedOut`
+![image](https://github.com/Neilitlib/MSP-Simple-Commands/assets/156208958/110c445b-26d7-4c5e-8321-23f019f07b54)
+
+
+
 ***
 
 > CLI
