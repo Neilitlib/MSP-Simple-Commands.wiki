@@ -24,7 +24,7 @@
 
 * Ask it to fix the code based on the errors that were referenced.
 
-_In this example we'll get the first output through a different method_
+_In this example, our TEST will get the first output through a different method_
 
 ![image](https://github.com/Neilitlib/MSP-Simple-Commands/assets/156208958/91de2e3b-cfae-473d-99c0-3818f980a1b0)
 
