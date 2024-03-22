@@ -7,7 +7,7 @@ _Now the user "jdoe" has been created with the password "AmazeB@11$"_
 
 _They have a display name of John Doe_
 
-_Their UserPrincipalName may follow jdoe@domain.com or jdoe@domain.local format depending on your environment_
+_Their UserPrincipalName may be either jdoe@domain.com -or- jdoe@domain.local depending on your environment_
 
 ### - Delete
 Syntax: `Remove-ADUser -Identity jdoe -Confirm:$false`
