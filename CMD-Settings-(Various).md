@@ -1,6 +1,7 @@
 # Set IP & DNS
 ### Set Static IP
 > CLI
+
 `netsh interface ip set address "Ethernet 2" static 192.168.50.101 255.255.255.0 192.168.0.1`
 
 _This sets the "Ethernet 2" adapter to a static ip / mask / gateway of: 192.158.50.101 / 255.255.255.0 / 192.168.0.1_
