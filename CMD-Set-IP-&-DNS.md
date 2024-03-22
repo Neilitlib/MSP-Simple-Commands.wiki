@@ -1,4 +1,6 @@
+# Set IP & DNS
 ### Set Static IP
+> CLI
 `netsh interface ip set address "Ethernet 2" static 192.168.50.101 255.255.255.0 192.168.0.1`
 
 _This sets the "Ethernet 2" adapter to a static ip / mask / gateway of: 192.158.50.101 / 255.255.255.0 / 192.168.0.1_
@@ -17,3 +19,44 @@ _This sets the "Ethernet 2" adapter to use a local IP as the Domain Name Server 
 
 ### Set Dynamic DNS via DHCP
 `netsh interface ip set dns "Ethernet 2" dhcp`
+
+# Set IPv6 On-Off
+> PS
+
+`powershell -command "Disable-NetAdapterBinding -Name "*" -ComponentID ms_tcpip6"`
+
+`powershell -command "Enable-NetAdapterBinding -Name "*" -ComponentID ms_tcpip6"`
+
+
+***
+Here’s a breakdown:
+
+1. `powershell -command`: This part of the command tells your system to execute the following string as a PowerShell command.
+2. `Disable-NetAdapterBinding` || `Enable-NetAdapterBinding`: This is a cmdlet in PowerShell that disables || enables a binding to a network adapter.
+3. `-Name "*"`: This parameter specifies the network adapter(s) to be modified. The asterisk (*) is a wildcard character that represents all network adapters.
+4. `-ComponentID ms_tcpip6`: This parameter specifies the ID of the component to be disabled. The ID ms_tcpip6 corresponds to the IPv6 protocol.
+
+# Set Power Plans to Awake
+* Useful for keeping the computers awake on wall-power for remote support.
+
+> CLI
+
+`POWERCFG -change -hibernate-timeout-ac 0 && POWERCFG -change -standby-timeout-ac 0`
+
+> Most MSPs will benefit from this 1st suggested command, it prevents hibernation and standby if plugged in/charging
+
+***
+* POWERCFG -Change -monitor-timeout-ac 60 
+* POWERCFG -CHANGE -monitor-timeout-dc 15 
+* POWERCFG -CHANGE -disk-timeout-ac 45 
+* POWERCFG -CHANGE -disk-timeout-dc 15 
+* POWERCFG -CHANGE -standby-timeout-ac 30 
+* POWERCFG -CHANGE -standby-timeout-dc 10 
+* POWERCFG -CHANGE -hibernate-timeout-ac 15 
+* POWERCFG -CHANGE -hibernate-timeout-dc 5
+
+***
+The commands are used to adjust power settings on a Windows system.
+* They set the time of inactivity (no user input) after which certain actions are taken, such as turning off the monitor or hard disk, or putting the system into standby or hibernate mode.
+* The settings differ based on whether the system is running on AC power (plugged in) or DC power (battery).
+* Changes may require a system restart and can be overridden by other settings or policies.
