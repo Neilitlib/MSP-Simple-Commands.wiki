@@ -1,8 +1,8 @@
 > PS
-## Unlock Domain Admin/User (ACTIVE DIRECTORY)
-Syntax: `Unlock-ADaccount -Identity UserNameOfAdminOrUser
+## Unlock Domain Account (ACTIVE DIRECTORY)
+Syntax: `Unlock-ADaccount -Identity UserNameOfAdminOrUser`
 
-Example: Unlock-ADaccount -Identity ITdomainAdmin
+Example: `Unlock-ADaccount -Identity ITdomainAdmin`
 
 _Now the IT Domain Admin account is unlocked and you can **GET BACK TO WORK!**_
 
