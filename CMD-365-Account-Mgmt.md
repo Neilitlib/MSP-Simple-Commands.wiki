@@ -1,5 +1,5 @@
 # CMD 365 PowerShell Prerequisites
-(https://github.com/Neilitlib/MSP-Simple-Commands/wiki/365-PowerShell-Prerequisites)
+(https://github.com/Neilitlib/MSP-Simple-Commands/wiki/CMD-365-PowerShell-Prerequisites)
 
 # Set Specific Password
 > PS
