@@ -1,9 +1,11 @@
 ## Change Listening Port from Default 3389
 > CLI
 
+_Use this - you should avoid using the default port for better security_
+
 `reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp" /v PortNumber /t REG_DWORD /d 58123 /f`
 
-_Now you have to specify the port of 58123 when connecting - you should avoid using the default port for better security_
+_Now you have to specify the port of 58123 when connecting_
 
 ## Enable Remote Desktop for a machine
 > CLI
