@@ -1,8 +1,8 @@
 > PS
-## Unlock/Lock Domain Account (ACTIVE DIRECTORY)
+## Domain User - Unlock/Lock (ACTIVE DIRECTORY)
 Syntax: `Unlock-ADaccount -Identity UserNameHere`
 
-Syn: `Lock-ADAccount -Identity UserNameHere`
+Syntax: `Lock-ADAccount -Identity UserNameHere`
 
 Example: `Unlock-ADaccount -Identity ITdomainAdmin` || `Lock-ADAccount -Identity ITdomainAdmin`
 
