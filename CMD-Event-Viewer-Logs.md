@@ -2,7 +2,7 @@
 
 `Get-EventLog -LogName System -Newest 50 -EntryType Error | Format-Table -wrap`
 
-> Can edit the number but keep it to a minimum like 200 to 400 (max "supported" is roughly 2.1 million)
+_Can edit the number but keep it to a minimum like 200 to 400 (max "supported" is roughly 2.1 million)_
 
 ***
 Example Output:
