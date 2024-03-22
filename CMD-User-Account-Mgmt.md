@@ -1,5 +1,5 @@
-> PS
 # Domain User (ACTIVE DIRECTORY)
+> PS
 ### Simple Locked List
 Type: `Search-ADAccount -LockedOut | Select-Object -Property SamAccountName`
 
@@ -25,14 +25,14 @@ Type: `Search-ADAccount -LockedOut`
 
 ***
 
-> CLI
 # Local User (WORKGROUP)
+> CLI
 ### Create/Delete
-Syn:  `net user username password /add`
+Syntax:  `net user username password /add`
 
-Syn: `net user username /delete`
+Syntax: `net user username /delete`
 
-Ex: `net user ITperson SuperSecret /add` || `net user ITperson /delete`
+Example: `net user ITperson SuperSecret /add` || `net user ITperson /delete`
 
 _Now "ITperson" can have a local login with the password "SuperSecret" || now "ITperson" is sad_ 😒
 
