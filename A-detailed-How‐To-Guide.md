@@ -50,7 +50,7 @@ _In this example, our TEST will get the first output through a different method_
 
 ![image](https://github.com/Neilitlib/MSP-Simple-Commands/assets/156208958/fa7c7704-2c23-4851-9be7-6328244b1df2)
 
-# Detailed Guide - Complete
+# Detailed Guide Completed
 
 
 
