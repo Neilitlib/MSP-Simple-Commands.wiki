@@ -8,7 +8,7 @@ Example: `Unlock-ADaccount -Identity ITdomainAdmin` || `Lock-ADAccount -Identity
 
 _Now the IT Domain Admin account is unlocked || now the IT Domain Admin is sad_ 😒
 
-* Unlock tickets made easy
+* Unlock tickets made easy || Employee terminations made easy
 
 ***
 
