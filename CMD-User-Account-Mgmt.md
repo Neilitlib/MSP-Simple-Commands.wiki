@@ -1,6 +1,11 @@
 > PS
-## Domain User (ACTIVE DIRECTORY)
-#### Unlock/Lock
+# Domain User (ACTIVE DIRECTORY)
+### Simple Locked List
+Type: `Search-ADAccount -LockedOut | Select-Object -Property SamAccountName`
+
+![image](https://github.com/Neilitlib/MSP-Simple-Commands/assets/156208958/e1b4b462-3c58-49db-be8f-1fb81c2e9d42)
+
+### Unlock/Lock
 Syntax: `Unlock-ADaccount -Identity UserNameHere`
 
 Syntax: `Lock-ADAccount -Identity UserNameHere`
@@ -11,12 +16,7 @@ _Now the IT Domain Admin account is unlocked || now the IT Domain Admin is sad_ 
 
 * Unlock tickets made easy || Employee terminations made easy
 
-#### Simple Locked List
-Type: `Search-ADAccount -LockedOut | Select-Object -Property SamAccountName`
-
-![image](https://github.com/Neilitlib/MSP-Simple-Commands/assets/156208958/e1b4b462-3c58-49db-be8f-1fb81c2e9d42)
-
-#### Very Detailed Locked List
+### Very Detailed Locked List
 Type: `Search-ADAccount -LockedOut`
 
 ![image](https://github.com/Neilitlib/MSP-Simple-Commands/assets/156208958/110c445b-26d7-4c5e-8321-23f019f07b54)
@@ -26,7 +26,8 @@ Type: `Search-ADAccount -LockedOut`
 ***
 
 > CLI
-## Local User - Create/Delete
+# Local User (WORKGROUP)
+### Create/Delete
 Syn:  `net user username password /add`
 
 Syn: `net user username /delete`
@@ -36,7 +37,7 @@ Ex: `net user ITperson SuperSecret /add` || `net user ITperson /delete`
 _Now "ITperson" can have a local login with the password "SuperSecret" || now "ITperson" is sad_ 😒
 
 
-## Local User - Password Reset/Change
+### Password Reset/Change
 Syn:  `net user username newpassword`
 
 Ex: `net user ITperson PrevPassGotHacked`
@@ -44,7 +45,7 @@ Ex: `net user ITperson PrevPassGotHacked`
 _Now user "ITperson" can have a login with their new password "PrevPassGotHacked"_
 
 
-## Local Admin Rights
+### Admin Rights
 #### Grant/Revoke (USER)
 Syn: `net localgroup administrators /add username`
 
