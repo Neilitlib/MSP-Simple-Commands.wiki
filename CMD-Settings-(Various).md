@@ -20,8 +20,12 @@ _This sets the "Ethernet 2" adapter to use a local IP as the Domain Name Server 
 ### Set Dynamic DNS via DHCP
 `netsh interface ip set dns "Ethernet 2" dhcp`
 
+
+
+
+
 # Set IPv6 On-Off
-> PS
+> CLI
 
 `powershell -command "Disable-NetAdapterBinding -Name "*" -ComponentID ms_tcpip6"`
 
@@ -36,14 +40,18 @@ Here’s a breakdown:
 3. `-Name "*"`: This parameter specifies the network adapter(s) to be modified. The asterisk (*) is a wildcard character that represents all network adapters.
 4. `-ComponentID ms_tcpip6`: This parameter specifies the ID of the component to be disabled. The ID ms_tcpip6 corresponds to the IPv6 protocol.
 
-# Set Power Plans to Awake
-* Useful for keeping the computers awake on wall-power for remote support.
 
+
+
+
+
+# Set Power Plans to Awake
 > CLI
+* Useful for keeping the computers awake on wall-power for remote support.
 
 `POWERCFG -change -hibernate-timeout-ac 0 && POWERCFG -change -standby-timeout-ac 0`
 
-> Most MSPs will benefit from this 1st suggested command, it prevents hibernation and standby if plugged in/charging
+_Most MSPs will benefit from this 1st suggested command, it prevents hibernation and standby if plugged in/charging_
 
 ***
 * POWERCFG -Change -monitor-timeout-ac 60 
@@ -61,9 +69,14 @@ The commands are used to adjust power settings on a Windows system.
 * The settings differ based on whether the system is running on AC power (plugged in) or DC power (battery).
 * Changes may require a system restart and can be overridden by other settings or policies.
 
+
+
+
+
+
 # Set Remote Desktop On-Off
-## Change Listening Port from Default 3389
 > CLI
+### Change Listening Port from Default 3389
 
 _Use a different port than the default - you should avoid using the default port for better security_
 
@@ -71,36 +84,40 @@ _Use a different port than the default - you should avoid using the default port
 
 _Now you have to specify the port of 58123 when connecting_
 
-## Enable Remote Desktop for a machine
-> CLI
+### Enable Remote Desktop for a machine
 
 `reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Terminal Server" /v fDenyTSConnections /t REG_DWORD /d 0 /f`
 
 `netsh advfirewall firewall set rule group="remote desktop" new enable=Yes`
 
-## Disable Remote Desktop for a machine
+### Disable Remote Desktop for a machine
 `reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Terminal Server" /v fDenyTSConnections /t REG_DWORD /d 1 /f`
 
 `netsh advfirewall firewall set rule group="remote desktop" new enable=No`
 
+
+
+
+
+
 # Set Win10 or Win11 R-Click Menu
+> CLI
+
 * Only applies to Windows 11 machines
 
 
 ### Enable W10 Style Right Click Menu in W11
-> CLI
 
 `reg.exe add "HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32" /f /ve`
 
-> Brings back the Classic Right Click menu like W10
+_Brings back the Classic Right Click menu like W10_
 
 ### Enable Default W11 Right Click Menu
 
-> CLI
 
 `reg.exe delete "HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}" /f`
 
-> Undoes changes from the command above and restores the default W11 Right Click Menu
+_Undoes changes from the command above and restores the default W11 Right Click Menu_
 
 ***
 Classic/Windows 10 Style (Left)
