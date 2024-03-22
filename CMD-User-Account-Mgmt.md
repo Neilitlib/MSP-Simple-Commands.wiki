@@ -28,7 +28,7 @@ _Replace "**UsersName**" and "**NewPasswordHere**" with your desired username an
 ### - Simple Locked List
 `Search-ADAccount -LockedOut | Select-Object -Property SamAccountName`
 
-*****_In a pinch you can use `Search-ADAccount -LockedOut` but the list is much more detailed and cumbersom_
+*****_If you forget the string you can use `Search-ADAccount -LockedOut` but the list is much more detailed and cumbersom_
 ![image](https://github.com/Neilitlib/MSP-Simple-Commands/assets/156208958/e1b4b462-3c58-49db-be8f-1fb81c2e9d42)
 
 
