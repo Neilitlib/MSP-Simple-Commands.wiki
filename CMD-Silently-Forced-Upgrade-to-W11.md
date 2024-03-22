@@ -1,6 +1,7 @@
 * The next time the user reboots their PC, they will have Windows 11
 * Useful for Windows 10 End-Of-Life upgrades
 * CAUTION, may break some software that is not compatible with Windows 11
+* In summary, this script downloads the Windows 11 Installation Assistant and starts it with specific arguments to automatically upgrade the system to Windows 11. The installation logs are saved to `C:\temp\Win11`. Please note that running scripts like this should be done with caution, as they can make significant changes to your system. Always ensure you have a backup of your important data.
 
 ### Deletes Potential "Block Upgrade" Registry Entries
 > CLI
@@ -32,5 +33,3 @@ This PowerShell script performs the following actions:
    - `/auto upgrade`: Automatically upgrades the system to Windows 11.
    - `/NoRestartUI`: Does not display the restart dialog.
    - `/copylogs $dir`: Copies the installation logs to the directory specified in `$dir`.
-
-In summary, this script downloads the Windows 11 Installation Assistant and starts it with specific arguments to automatically upgrade the system to Windows 11. The installation logs are saved to `C:\temp\Win11`. Please note that running scripts like this should be done with caution, as they can make significant changes to your system. Always ensure you have a backup of your important data.
