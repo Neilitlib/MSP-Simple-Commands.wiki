@@ -1,6 +1,6 @@
 # Domain User (ACTIVE DIRECTORY)
 > PS
-### - Create
+### - Create & Set Password
 Syntax: `New-ADUser -Name "John Doe" -GivenName John -Surname Doe -SamAccountName jdoe -UserPrincipalName jdoe@domain.com -Enabled $true -AccountPassword (ConvertTo-SecureString "AmazeB@11$" -AsPlainText -Force)`
 
 _Now the user "jdoe" has been created with the password "AmazeB@11$"_
@@ -8,6 +8,12 @@ _Now the user "jdoe" has been created with the password "AmazeB@11$"_
 _They have a display name of John Doe_
 
 _Their UserPrincipalName may be either jdoe@domain.com -or- jdoe@domain.local depending on your environment_
+
+### - Create & Change Password
+Syntax: `New-ADUser -Name "John Doe" -GivenName John -Surname Doe -SamAccountName jdoe -UserPrincipalName jdoe@domain.local -Enabled $true -AccountPassword (ConvertTo-SecureString "Welcome1!" -AsPlainText -Force) -ChangePasswordAtLogon $true`
+
+_**User MUST CHANGE PASSWORD from Welcome1! at first login (otherwise same as above)**_
+
 
 ### - Delete
 Syntax: `Remove-ADUser -Identity jdoe -Confirm:$false`
@@ -17,9 +23,7 @@ _Now the user "jdoe" is sad_ 😒
 ### - Password Reset/Change
 Syntax: `Set-ADAccountPassword -Identity "UsersName" -NewPassword (ConvertTo-SecureString -AsPlainText "NewPasswordHere" -Force) -Reset`
 
-_Replace "**UsersName**" and "**NewPasswordHere**" with your desired username and password
-
-Syntax
+_Replace "**UsersName**" and "**NewPasswordHere**" with your desired username and password_
 
 ### - Simple Locked List
 Type: `Search-ADAccount -LockedOut | Select-Object -Property SamAccountName`
