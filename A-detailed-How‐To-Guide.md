@@ -1,6 +1,8 @@
 # You are not a 'prompt' engineer
 ### Simply ask your request in plain English. We're not doing anything fancy.
 
+***
+
 * Ask for code that performs what you need.
 
 ![image](https://github.com/Neilitlib/MSP-Simple-Commands/assets/156208958/99fa6d14-b443-461b-90ed-b1789b25719a)
