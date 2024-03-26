@@ -1,3 +1,30 @@
+# Set Desktop Background
+> PS
+
+`Add-Type -TypeDefinition "using System; using System.Runtime.InteropServices; public class Wallpaper { [DllImport(\"user32.dll\", CharSet = CharSet.Auto)] public static extern int SystemParametersInfo(int uAction, int uParam, string lpvParam, int fuWinIni); }"@; $SPI_SETDESKWALLPAPER = 0x0014; $UpdateIniFile = 0x01; $SendChange = 0x02; $wallpaperPath = "C:\apps\background.jpg"; [Wallpaper]::SystemParametersInfo($SPI_SETDESKWALLPAPER, 0, $wallpaperPath, $UpdateIniFile -bor $SendChange)`
+
+_Centered & Stretched image settings. Can use SMB to push files or Invoke-Webrequest to download them._
+
+The PowerShell code is doing the following:
+
+1. `Add-Type -TypeDefinition "...":` This command is used to add a new .NET type (a class, in this case) to the PowerShell session. This new type is defined by the string that follows.
+
+2. `using System; using System.Runtime.InteropServices;`: These are using directives that allow the code to use classes from the `System` and `System.Runtime.InteropServices` namespaces without having to specify the full namespace path every time.
+
+3. `public class Wallpaper {...}`: This defines a new public class named `Wallpaper`.
+
+4. `[DllImport("user32.dll", CharSet = CharSet.Auto)]`: This is an attribute that tells .NET to import a function (`SystemParametersInfo`) from an unmanaged DLL (`user32.dll`). `CharSet.Auto` tells .NET to use the appropriate character set for the DLL.
+
+5. `public static extern int SystemParametersInfo(int uAction, int uParam, string lpvParam, int fuWinIni);`: This is the declaration of the `SystemParametersInfo` function. This function is used to change various system parameters, one of which is the desktop wallpaper.
+
+6. `$SPI_SETDESKWALLPAPER = 0x0014; $UpdateIniFile = 0x01; $SendChange = 0x02;`: These lines define some constants that are used as parameters for the `SystemParametersInfo` function.
+
+7. `$wallpaperPath = "C:\apps\background.jpg";`: This line sets the path of the wallpaper image.
+
+8. `[Wallpaper]::SystemParametersInfo($SPI_SETDESKWALLPAPER, 0, $wallpaperPath, $UpdateIniFile -bor $SendChange)`: This line calls the `SystemParametersInfo` function with the necessary parameters to change the desktop wallpaper.
+
+The image will be centered and stretched to fit the screen by default. However, the exact behavior might depend on your system settings. If the image does not appear as expected, you might need to adjust your system settings. Please note that you need to run this script with administrative privileges.
+
 # Set IP & DNS
 ### Set Static IP
 > CLI
