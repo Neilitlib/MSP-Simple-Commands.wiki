@@ -1,6 +1,8 @@
 # ۞ Remember ۞ Never break more PCs than you are capable of fixing in a single day.
+
 ##### * Use this codebase at your own risk & start small with any testing.
 ##### * Use the Windows Sandbox feature (google this) if you lack a Lab Environment.
+##### * I take no credit for any code in this library, apologies for lack of author recognization.
 
 # Welcome to the MSP-Simple-Commands wiki!
 
