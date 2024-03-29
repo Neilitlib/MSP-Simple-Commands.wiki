@@ -40,4 +40,6 @@ This script is a PowerShell script that is designed to download and run the McAf
 
 11. `.\Mccleanup.exe -p StopServices,MFSY,PEF,MXD,CSP,Sustainability,MOCP,MFP,APPSTATS,Auth,EMproxy,FWdiver,HW,MAS,MAT,MBK,MCPR,McProxy,McSvcHost,VUL,MHN,MNA,MOBK,MPFP,MPFPCU,MPS,SHRED,MPSCU,MQC,MQCCU,MSAD,MSHR,MSK,MSKCU,MWL,NMC,RedirSvc,VS,REMEDIATION,MSC,YAP,TRUEKEY,LAM,PCB,Symlink,SafeConnect,MGS,WMIRemover,RESIDUE -v -s`: This line runs the "Mccleanup.exe" executable with a long list of parameters, which likely correspond to different components of McAfee products to be cleaned up.
 
+| Credit Source @ https://stackoverflow.com/questions/73272154/mcafee-consumer-product-removal-silent-script but their script didn't work and never successfully output the folder path of the temporary files, so they could be copied to a permanent path where they can be interacted with.
+
 ***
