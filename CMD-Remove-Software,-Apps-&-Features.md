@@ -16,7 +16,7 @@ cd C:\temp\MCPRtemp
 .\Mccleanup.exe -p StopServices,MFSY,PEF,MXD,CSP,Sustainability,MOCP,MFP,APPSTATS,Auth,EMproxy,FWdiver,HW,MAS,MAT,MBK,MCPR,McProxy,McSvcHost,VUL,MHN,MNA,MOBK,MPFP,MPFPCU,MPS,SHRED,MPSCU,MQC,MQCCU,MSAD,MSHR,MSK,MSKCU,MWL,NMC,RedirSvc,VS,REMEDIATION,MSC,YAP,TRUEKEY,LAM,PCB,Symlink,SafeConnect,MGS,WMIRemover,RESIDUE -v -s
 `
 
-This script appears to be a PowerShell script that is designed to download and run the McAfee Consumer Product Removal (MCPR) tool, which is used to clean up any files left behind after uninstalling a McAfee product. Here's a detailed breakdown of what each line does:
+This script is a PowerShell script that is designed to download and run the McAfee Consumer Product Removal (MCPR) tool, which is used to clean up any files left behind after uninstalling a McAfee product. Here's a detailed breakdown of what each line does:
 
 1. `New-Item "C:\temp" -ItemType Directory`: This line creates a new directory at the location "C:\temp". If the directory already exists, it will not be overwritten.
 
