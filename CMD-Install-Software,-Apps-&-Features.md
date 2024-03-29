@@ -11,7 +11,7 @@
 
 # Generic *.MSI Install
 
-`$MSIurl = "https://www.website.com/software.MSI"; $Installer = "$env:TEMP\software.MSI"; Invoke-WebRequest -Uri $MSIurl -OutFile $Installer; Start-Process -FilePath "msiexec.exe" -ArgumentList "/i $Installer /quiet" -Wait`
+`$folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; $Installer = "C:\apps\software.MSI"; Invoke-WebRequest -Uri "http://www.website.com/software.MSI" -OutFile $Installer; Start-Process -FilePath "msiexec.exe" -ArgumentList "/i $Installer /quiet /silent" -Wait`
 
 ## Active Directory Lightweight Directory Services – Windows Feature 
 > PS
