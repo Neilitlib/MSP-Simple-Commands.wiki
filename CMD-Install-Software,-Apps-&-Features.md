@@ -4,6 +4,15 @@
 * You can modify the folder and path that gets created
 * You can host your own files to be downloaded on your company website; **EX:** _https://mspcompany.com/files/filename.exe_
 
+# Generic *.EXE Install
+
+`$folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; Invoke-WebRequest -Uri "http://www.website.com/software.EXE" -OutFile C:\apps\software.EXE; Start-Process -FilePath "C:\apps\software.EXE" -ArgumentList "/silent /install"`
+
+
+# Generic *.MSI Install
+
+`$MSIurl = "https://www.website.com/software.MSI"; $Installer = "$env:TEMP\software.MSI"; Invoke-WebRequest -Uri $MSIurl -OutFile $Installer; Start-Process -FilePath "msiexec.exe" -ArgumentList "/i $Installer /quiet" -Wait`
+
 ## Active Directory Lightweight Directory Services – Windows Feature 
 > PS
 
