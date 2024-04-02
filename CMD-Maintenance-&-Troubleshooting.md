@@ -6,6 +6,8 @@
 
 `Remove-Item -path 'C:\Windows\Prefetch\*' -Recurse -Force -ErrorAction Continue -Verbose; Remove-Item -path 'C:\Windows\Temp\*' -Recurse -Force -ErrorAction Continue -Verbose; Remove-Item -path 'C:\Windows\Logs\CBS\*' -Recurse -Force -ErrorAction Continue -Verbose; Remove-Item -path 'C:\Users\*\AppData\Roaming\Microsoft\Windows\Recent Items\*' -Recurse -Force -ErrorAction Continue -Verbose; Get-WmiObject Win32_UserProfile | Where-Object { $_.Special -eq $false } | ForEach-Object { $recycleBinPath = Join-Path -Path $_.LocalPath -ChildPath '$Recycle.bin'; Get-ChildItem $recycleBinPath -Force | Remove-Item -Recurse -Force }; dism.exe /online /cleanup-image /startcomponentcleanup`
 
+_Overall, the script aims to free up disk space by removing temporary files, logs, and unused user profile items. It's commonly used for system maintenance and optimization._
+
 1. **Remove-Item Commands**:
    - `Remove-Item -path 'C:\Windows\Prefetch\*' -Recurse -Force -ErrorAction Continue -Verbose`: Deletes all files in the 'C:\Windows\Prefetch' directory. The `-Recurse` flag ensures that subdirectories are also removed. `-Force` suppresses confirmation prompts, and `-ErrorAction Continue` allows the script to continue even if an error occurs.
    - `Remove-Item -path 'C:\Windows\Temp\*' -Recurse -Force -ErrorAction Continue -Verbose`: Deletes all files in the 'C:\Windows\Temp' directory.
