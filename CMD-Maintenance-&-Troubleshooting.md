@@ -42,10 +42,15 @@ Example Output:
 
 `Get-WmiObject -Class Win32_Product | Select-Object Name, Version, InstallLocation | Format-Table -wrap`
 
+`Get-WmiObject -Class Win32_Product | Format-Table -wrap`
+
 _NOTE: may take some time to display results_
 
 Example Output:
 ![image](https://github.com/Neilitlib/MSP-Simple-Commands/assets/156208958/cf155bbe-7a7c-4fa0-a7b1-fb6ae80a24f4)
-
+![image](https://github.com/Neilitlib/MSP-Simple-Commands/assets/156208958/1f9022ec-3e78-466b-8bc0-dfab4159484c)
 
 'Get-AppxPackage | Format-Table -wrap'
+
+Example Output:
+![image](https://github.com/Neilitlib/MSP-Simple-Commands/assets/156208958/a4501bb5-c87e-427d-9d21-7893b8ec4c45)
