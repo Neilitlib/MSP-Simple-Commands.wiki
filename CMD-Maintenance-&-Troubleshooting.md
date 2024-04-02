@@ -18,6 +18,8 @@ _Overall, the script aims to free up disk space by removing temporary files, log
    - `dism.exe /online /cleanup-image /startcomponentcleanup`: Initiates the built-in Deployment Image Servicing and Management (DISM) tool to clean up the Windows component store. This helps reduce the size of the WinSxS folder.
 
 # Event Viewer Logs
+* You can see the **REPEATABLE and EDITABLE** table formats and object modifications which determine your output
+
 > PS
 
 * _Can edit the number (50) but keep it to a minimum like 200 to 400_
