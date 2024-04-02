@@ -28,13 +28,11 @@ _Can edit the number (50) but keep it to a minimum like 200 to 400 (max "support
 
 _Displays 50 most recent "Error" events_
 
-Example Output:
 ![image](https://github.com/Neilitlib/MSP-Simple-Commands/assets/156208958/a2a4d36c-c631-4d66-abdb-3963f5633c21)
 
 #### List Network Related Errors
 `Get-EventLog -LogName System -Newest 50 -EntryType Error | Where-Object { $_.Message -like '*network*' } | Format-Table -wrap`
 
-Example Output:
 ![image](https://github.com/Neilitlib/MSP-Simple-Commands/assets/156208958/87d62081-02d8-4d7d-acf5-6298a1ea8386)
 
 ## List Installed Software
@@ -47,7 +45,6 @@ Example Output:
 
 _NOTE: may take some time to display results_
 
-Example Output:
 ![image](https://github.com/Neilitlib/MSP-Simple-Commands/assets/156208958/cf155bbe-7a7c-4fa0-a7b1-fb6ae80a24f4)
 ![image](https://github.com/Neilitlib/MSP-Simple-Commands/assets/156208958/1f9022ec-3e78-466b-8bc0-dfab4159484c)
 
@@ -56,5 +53,4 @@ Example Output:
 
 'Get-AppxPackage | Format-Table -wrap'
 
-Example Output:
 ![image](https://github.com/Neilitlib/MSP-Simple-Commands/assets/156208958/a4501bb5-c87e-427d-9d21-7893b8ec4c45)
