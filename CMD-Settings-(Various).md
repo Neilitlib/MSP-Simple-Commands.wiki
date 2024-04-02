@@ -33,7 +33,7 @@ The image will be centered and stretched to fit the screen by default. However, 
 
 _This sets the "Ethernet 2" adapter to a static ip / mask / gateway of: 192.158.50.101 / 255.255.255.0 / 192.168.0.1_
 
-### Set Static DNS
+### - Set Static DNS
 `netsh interface ip add dns "Ethernet 2" 192.168.50.5`
 
 `netsh interface ip add dns "Ethernet 2" 8.8.8.8 index=2`
