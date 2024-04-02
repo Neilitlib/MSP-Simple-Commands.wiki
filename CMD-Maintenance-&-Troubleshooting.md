@@ -23,14 +23,14 @@ _Overall, the script aims to free up disk space by removing temporary files, log
 
 _Can edit the number (50) but keep it to a minimum like 200 to 400 (max "supported" is roughly 2.1 million)_
 
-#### List All Recent Errors
+#### - List All Recent Errors
 `Get-EventLog -LogName System -Newest 50 -EntryType Error | Format-Table -wrap`
 
 _Displays 50 most recent "Error" events_
 
 ![image](https://github.com/Neilitlib/MSP-Simple-Commands/assets/156208958/a2a4d36c-c631-4d66-abdb-3963f5633c21)
 
-#### List Network Related Errors
+#### - List Network Related Errors
 `Get-EventLog -LogName System -Newest 50 -EntryType Error | Where-Object { $_.Message -like '*network*' } | Format-Table -wrap`
 
 ![image](https://github.com/Neilitlib/MSP-Simple-Commands/assets/156208958/87d62081-02d8-4d7d-acf5-6298a1ea8386)
@@ -38,7 +38,7 @@ _Displays 50 most recent "Error" events_
 ## List Installed Software
 >PS
 
-#### Installed MSI/EXE
+#### - Installed MSI/EXE
 `Get-WmiObject -Class Win32_Product | Select-Object Name, Version, InstallLocation | Format-Table -wrap`
 
 `Get-WmiObject -Class Win32_Product | Format-Table -wrap`
@@ -48,7 +48,7 @@ _NOTE: may take some time to display results_
 ![image](https://github.com/Neilitlib/MSP-Simple-Commands/assets/156208958/cf155bbe-7a7c-4fa0-a7b1-fb6ae80a24f4)
 ![image](https://github.com/Neilitlib/MSP-Simple-Commands/assets/156208958/1f9022ec-3e78-466b-8bc0-dfab4159484c)
 
-#### Installed Apps/Store-Ware
+#### - Installed Apps/Store-Ware
 >PS
 
 'Get-AppxPackage | Format-Table -wrap'
