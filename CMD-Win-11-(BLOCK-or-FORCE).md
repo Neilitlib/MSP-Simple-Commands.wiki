@@ -21,7 +21,7 @@ In summary, these commands configure Windows Update to target the `22H2` version
 * CAUTION, may break some software that is not compatible with Windows 11
 * In summary, this script downloads the Windows 11 Installation Assistant and starts it with specific arguments to automatically upgrade the system to Windows 11. The installation logs are saved to `C:\temp\Win11`. Please note that running scripts like this should be done with caution, as they can make significant changes to your system. Always ensure you have a backup of your important data.
 
-### Deletes Potential "Block Upgrade" Registry Entries
+### - Deletes Potential "Block Upgrade" Registry Entries
 > CLI
 
 * `reg delete HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate /v TargetReleaseversionInfo /f`
@@ -30,7 +30,7 @@ In summary, these commands configure Windows Update to target the `22H2` version
 
 > Entries may not be present but would have been manually pushed out as they are not part of the default Windows 10 operating system
 
-### Silently Upgrade Windows 10 to Windows 11
+### - Silently Upgrade Windows 10 to Windows 11
 > PS
 
 1. `Set-ExecutionPolicy Bypass -Force -Confirm:$false; Install-PackageProvider -Name NuGet -Force -Confirm:$false; Install-Module PSWindowsUpdate -Force -Confirm:$false`
