@@ -43,7 +43,7 @@ _Displays 50 most recent "Error" events_
 
 `Get-WmiObject -Class Win32_Product | Format-Table -wrap`
 
-_NOTE: may take some time to display results_
+* _NOTE: may take some time to display results_
 
 ![image](https://github.com/Neilitlib/MSP-Simple-Commands/assets/156208958/cf155bbe-7a7c-4fa0-a7b1-fb6ae80a24f4)
 ![image](https://github.com/Neilitlib/MSP-Simple-Commands/assets/156208958/1f9022ec-3e78-466b-8bc0-dfab4159484c)
