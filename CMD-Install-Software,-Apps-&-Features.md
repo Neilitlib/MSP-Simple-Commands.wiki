@@ -30,7 +30,7 @@
 `$folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; Invoke-WebRequest -Uri ftp://ftp.adobe.com/pub/adobe/reader/win/AcrobatDC/2001320064/AcroRdrDC2001320064_en_US.exe -OutFile C:\apps\AcroRdrDC2001320064_en_US.exe; Start-Process -FilePath "C:\apps\AcroRdrDC2001320064_en_US.exe" -ArgumentList "--silent --install"`
 > _The exact address is subject to change depending on the version you need, or simply host your own file on your company website._
 
-## Chrome 
+### Chrome 
 > PS
 
 `$folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; Invoke-WebRequest -Uri http://dl.google.com/chrome/install/latest/chrome_installer.exe -OutFile C:\apps\chrome_installer.exe; Start-Process -FilePath "C:\apps\chrome_installer.exe" -ArgumentList "/silent /install"`  
