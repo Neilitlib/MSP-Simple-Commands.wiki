@@ -37,9 +37,10 @@ Example Output:
 Example Output:
 ![image](https://github.com/Neilitlib/MSP-Simple-Commands/assets/156208958/87d62081-02d8-4d7d-acf5-6298a1ea8386)
 
-## List Installed Apps
+## List Installed Software
 >PS
 
+#### Installed MSI/EXE
 `Get-WmiObject -Class Win32_Product | Select-Object Name, Version, InstallLocation | Format-Table -wrap`
 
 `Get-WmiObject -Class Win32_Product | Format-Table -wrap`
@@ -49,6 +50,9 @@ _NOTE: may take some time to display results_
 Example Output:
 ![image](https://github.com/Neilitlib/MSP-Simple-Commands/assets/156208958/cf155bbe-7a7c-4fa0-a7b1-fb6ae80a24f4)
 ![image](https://github.com/Neilitlib/MSP-Simple-Commands/assets/156208958/1f9022ec-3e78-466b-8bc0-dfab4159484c)
+
+#### Installed Apps/Store-Ware
+>PS
 
 'Get-AppxPackage | Format-Table -wrap'
 
