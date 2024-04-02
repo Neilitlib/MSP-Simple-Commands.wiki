@@ -13,18 +13,18 @@
 
 `$folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; Invoke-WebRequest -Uri "http://www.website.com/software.MSI" -OutFile "C:\apps\software.MSI"; Start-Process -FilePath "msiexec.exe" -ArgumentList "/i "C:\apps\software.MSI" /quiet /silent" -Wait`
 
-## Active Directory Lightweight Directory Services – Windows Feature 
+### Active Directory Lightweight Directory Services – Windows Feature 
 > PS
 
 `Get-WindowsOptionalFeature -Online | Where-Object {$_.FeatureName -like "*AD LDS*"}; if ($?) { Write-Host "Command succeeded" } else { Write-Host "Command failed" }`
 
-## Active Directory Domain Services – Optional Windows Feature 
+### Active Directory Domain Services – Optional Windows Feature 
 > CLI
 
 * Install: `DISM /Online /Add-Capability /CapabilityName:Rsat.ActiveDirectory.DS-LDS.Tools~~~~0.0.1.0` 
 * Check Status: `DISM.exe /Online /Get-CapabilityInfo /CapabilityName:Rsat.ActiveDirectory.DS-LDS.Tools~~~~0.0.1.0` 
 
-## Adobe  
+### Adobe  
 > PS  
 
 `$folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; Invoke-WebRequest -Uri ftp://ftp.adobe.com/pub/adobe/reader/win/AcrobatDC/2001320064/AcroRdrDC2001320064_en_US.exe -OutFile C:\apps\AcroRdrDC2001320064_en_US.exe; Start-Process -FilePath "C:\apps\AcroRdrDC2001320064_en_US.exe" -ArgumentList "--silent --install"`
@@ -35,7 +35,7 @@
 
 `$folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; Invoke-WebRequest -Uri http://dl.google.com/chrome/install/latest/chrome_installer.exe -OutFile C:\apps\chrome_installer.exe; Start-Process -FilePath "C:\apps\chrome_installer.exe" -ArgumentList "/silent /install"`  
 
-## Libre Office   
+### Libre Office   
 > PS
 
 `$LibreOfficeUri = "https://downloadarchive.documentfoundation.org/libreoffice/old/7.3.7.2/win/x86_64/LibreOffice_7.3.7.2_Win_x64.msi"; $LibreOfficeInstaller = "$env:TEMP\LibreOffice.msi"; Invoke-WebRequest -Uri $LibreOfficeUri -OutFile $LibreOfficeInstaller; Start-Process -FilePath "msiexec.exe" -ArgumentList "/i $LibreOfficeInstaller /quiet" -Wait`
@@ -50,29 +50,29 @@
    The script outputs an informational message about setting LibreOffice as the default application for handling Word, Excel, and PowerPoint file formats for all current users. It then defines registry keys for each file format (.doc, .xls, .ppt, .docx, .xlsx, .pptx). For each file format, it checks if the registry key exists. If not, it creates a new one. It then sets the default value of the registry key to the corresponding LibreOffice application (Writer for .doc and .docx, Calc for .xls and .xlsx, Impress for .ppt and .pptx). Finally, it outputs a message indicating that the operation is done.
 > Please note that this script should be run with administrative privileges as it involves changes to the system registry and software installation. Also, be aware that it sets LibreOffice as the default application for the mentioned file formats for all current users, but not for future new users. Always be cautious when running scripts that modify your system configuration.
 
-## FreeFileSync  
+### FreeFileSync  
 > PS  
 
 `$folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; $filePath = Join-Path -Path $folderPath -ChildPath "FreeFileSync_13.0_Windows_Setup.exe"; Invoke-WebRequest -Uri https://freefilesync.org/download/FreeFileSync_13.0_Windows_Setup.exe -OutFile $filePath; Start-Process -FilePath $filePath -ArgumentList "/install"`
 > _The exact address is subject to change depending on the version you need, or simply host your own file on your company website._
 
-## FileZilla   
+### FileZilla   
 > PS   
 
 `$folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; Invoke-WebRequest -Uri https://download.filezilla-project.org/client/FileZilla_3.65.0_win64-setup.exe -OutFile C:\apps\FileZilla_3.65.0_win64-setup.exe; Start-Process -FilePath "C:\apps\FileZilla_3.65.0_win64-setup.exe" -ArgumentList "/silent /install"`
 > _The exact address is subject to change depending on the version you need, or simply host your own file on your company website._
 
-## FireFox 
+### FireFox 
 > PS
 
 `$folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; $uri = "https://download.mozilla.org/?product=firefox-latest&os=win64&lang=en-US"; $filePath = Join-Path -Path $folderPath -ChildPath "Firefox.exe"; Invoke-WebRequest -Uri $uri -OutFile $filePath; Start-Process -FilePath $filePath -ArgumentList "-ms"`
 
-## RingCentral
+### RingCentral
 > PS
 
 `$folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; Invoke-WebRequest -Uri https://app.ringcentral.com/download/RingCentral.exe -OutFile C:\apps\RingCentral.exe; Start-Process -FilePath "C:\apps\RingCentral.exe" -ArgumentList "/silent /install"`
 
-## Teams for Work/School  
+### Teams for Work/School  
 > PS  
 
 `Get-AppxPackage -Name MicrosoftTeams* | Remove-AppxPackage -AllUsers; Get-AppxProvisionedPackage -Online | Where-Object { $_.PackageName -like "*MicrosoftTeams*" } | Remove-AppxProvisionedPackage -Online -Verbose; $folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; Invoke-WebRequest -Uri https://statics.teams.cdn.office.net/production-windows/1.6.00.22378/TeamsSetup.exe -OutFile C:\apps\TeamsSetup.exe; Start-Process -FilePath "C:\apps\TeamsSetup.exe" -ArgumentList "-s" -Wait`
