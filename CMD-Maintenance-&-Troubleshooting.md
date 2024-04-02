@@ -20,7 +20,8 @@ _Overall, the script aims to free up disk space by removing temporary files, log
 # Event Viewer Logs
 > PS
 
-_Can edit the number (50) but keep it to a minimum like 200 to 400 (max "supported" is roughly 2.1 million, but that can crash your device)_
+* _Can edit the number (50) but keep it to a minimum like 200 to 400_
+* _Max "supported" is roughly 2.1 million, but that can crash your device_
 
 ### - List All Recent Errors
 `Get-EventLog -LogName System -Newest 50 -EntryType Error | Format-Table -wrap`
