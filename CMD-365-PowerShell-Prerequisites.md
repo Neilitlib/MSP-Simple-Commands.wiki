@@ -4,7 +4,7 @@
 * **_NOTE: Results in a list of tenants that you've logged into that you can manually remove from your PC later on_**
 * **_NOTE: Use Windows Sandbox to avoid a bunch of 365 accounts being listed on your PC_**
 
-- **_Shoot me a message if you know how to prevent accounts/tenants from being added to your PC_**
+**_- Shoot me a message if you know how to prevent accounts/tenants from being added to your PC_**
 
 > PS
 1. `Set-ExecutionPolicy RemoteSigned -Force; Install-PackageProvider -Name NuGet -RequiredVersion 2.8.5.201 -Force` 
