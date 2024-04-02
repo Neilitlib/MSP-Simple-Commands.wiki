@@ -1,3 +1,27 @@
+## Delete Temp Files
+
+* Overall, the script aims to free up disk space by removing temporary files, logs, and unused user profile items. It's commonly used for system maintenance and optimization.
+
+> PS
+
+`Remove-Item -path 'C:\Windows\Prefetch\*' -Recurse -Force -ErrorAction Continue -Verbose; Remove-Item -path 'C:\Windows\Temp\*' -Recurse -Force -ErrorAction Continue -Verbose; Remove-Item -path 'C:\Windows\Logs\CBS\*' -Recurse -Force -ErrorAction Continue -Verbose; Remove-Item -path 'C:\Users\*\AppData\Roaming\Microsoft\Windows\Recent Items\*' -Recurse -Force -ErrorAction Continue -Verbose; Get-WmiObject Win32_UserProfile | Where-Object { $_.Special -eq $false } | ForEach-Object { $recycleBinPath = Join-Path -Path $_.LocalPath -ChildPath '$Recycle.bin'; Get-ChildItem $recycleBinPath -Force | Remove-Item -Recurse -Force }; dism.exe /online /cleanup-image /startcomponentcleanup`
+
+1. **Remove-Item Commands**:
+   - `Remove-Item -path 'C:\Windows\Prefetch\*' -Recurse -Force -ErrorAction Continue -Verbose`: Deletes all files in the 'C:\Windows\Prefetch' directory. The `-Recurse` flag ensures that subdirectories are also removed. `-Force` suppresses confirmation prompts, and `-ErrorAction Continue` allows the script to continue even if an error occurs.
+   - `Remove-Item -path 'C:\Windows\Temp\*' -Recurse -Force -ErrorAction Continue -Verbose`: Deletes all files in the 'C:\Windows\Temp' directory.
+   - `Remove-Item -path 'C:\Windows\Logs\CBS\*' -Recurse -Force -ErrorAction Continue -Verbose`: Deletes all files in the 'C:\Windows\Logs\CBS' directory.
+   - `Remove-Item -path 'C:\Users\*\AppData\Roaming\Microsoft\Windows\Recent Items\*' -Recurse -Force -ErrorAction Continue -Verbose`: Deletes all files in the 'Recent Items' folder for all user profiles.
+
+2. **User Profile Cleanup**:
+   - `Get-WmiObject Win32_UserProfile | Where-Object { $_.Special -eq $false } | ForEach-Object { $recycleBinPath = Join-Path -Path $_.LocalPath -ChildPath '$Recycle.bin'; Get-ChildItem $recycleBinPath -Force | Remove-Item -Recurse -Force }`: Iterates through all user profiles (excluding special profiles like Default and System) and empties their Recycle Bin by deleting files in the '$Recycle.bin' folder.
+
+3. **Component Cleanup**:
+   - `dism.exe /online /cleanup-image /startcomponentcleanup`: Initiates the built-in Deployment Image Servicing and Management (DISM) tool to clean up the Windows component store. This helps reduce the size of the WinSxS folder.
+
+
+
+
+
 Get-WmiObject -Class Win32_Product | Select-Object Name, Version, InstallLocation | Format-Table -AutoSize
 
 Get-AppxPackage | Format-Table -AutoSize
