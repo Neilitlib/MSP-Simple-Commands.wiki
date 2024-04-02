@@ -26,7 +26,7 @@ The PowerShell code is doing the following:
 The image will be centered and stretched to fit the screen by default. However, the exact behavior might depend on your system settings. If the image does not appear as expected, you might need to adjust your system settings. Please note that you need to run this script with administrative privileges.
 
 # Set IP & DNS
-### Set Static IP
+### - Set Static IP
 > CLI
 
 `netsh interface ip set address "Ethernet 2" static 192.168.50.101 255.255.255.0 192.168.0.1`
@@ -42,10 +42,10 @@ _This sets the "Ethernet 2" adapter to use a local IP as the Domain Name Server 
 
 ***
 
-### Set Dynamic IP via DHCP
+### - Set Dynamic IP via DHCP
 `netsh interface ip set address "Ethernet 2" dhcp"`
 
-### Set Dynamic DNS via DHCP
+### - Set Dynamic DNS via DHCP
 `netsh interface ip set dns "Ethernet 2" dhcp`
 
 
@@ -104,7 +104,7 @@ The commands are used to adjust power settings on a Windows system.
 
 # Set Remote Desktop On-Off
 > CLI
-### Change Listening Port from Default 3389
+### - Change Listening Port from Default 3389
 
 _Use a different port than the default - you should avoid using the default port for better security_
 
@@ -112,7 +112,7 @@ _Use a different port than the default - you should avoid using the default port
 
 _Now you have to specify the port of 58123 when connecting_
 
-### Enable Remote Desktop for a machine
+### - Enable Remote Desktop for a machine
 
 `reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Terminal Server" /v fDenyTSConnections /t REG_DWORD /d 0 /f`
 
@@ -134,13 +134,13 @@ _Now you have to specify the port of 58123 when connecting_
 * Only applies to Windows 11 machines
 
 
-### Enable W10 Style Right Click Menu in W11
+### - Enable W10 Style Right Click Menu in W11
 
 `reg.exe add "HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32" /f /ve`
 
 _Brings back the Classic Right Click menu like W10_
 
-### Enable Default W11 Right Click Menu
+### - Enable Default W11 Right Click Menu
 
 
 `reg.exe delete "HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}" /f`
