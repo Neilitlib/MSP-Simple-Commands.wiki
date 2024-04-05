@@ -2,7 +2,7 @@
 
 ##### * Use this codebase at your own risk & start small with any testing.
 ##### * Use the Windows Sandbox feature (google this) if you lack a Lab Environment.
-##### * I take no credit for any code in this library, apologies for lack of author recognization.
+##### * I take no credit for any code in this library, blame our AI Overlords.
 
 # Welcome to the MSP-Simple-Commands wiki!
 
