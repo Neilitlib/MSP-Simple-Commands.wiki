@@ -12,7 +12,7 @@ _Their UserPrincipalName may be either jdoe@domain.com -or- jdoe@domain.local de
 ### - Create & Change Password
 `New-ADUser -Name "John Doe" -GivenName John -Surname Doe -SamAccountName jdoe -UserPrincipalName jdoe@domain.local -Enabled $true -AccountPassword (ConvertTo-SecureString "Welcome1!" -AsPlainText -Force) -ChangePasswordAtLogon $true`
 
-_**User MUST CHANGE PASSWORD from Welcome1! at first login (otherwise same as above)**_
+_User **MUST CHANGE PASSWORD** from Welcome1! at first login (otherwise same as above)_
 
 
 ### - Delete
