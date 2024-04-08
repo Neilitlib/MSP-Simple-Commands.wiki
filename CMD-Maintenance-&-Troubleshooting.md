@@ -17,6 +17,16 @@ _Overall, the script aims to free up disk space by removing temporary files, log
 3. **Component Cleanup**:
    - `dism.exe /online /cleanup-image /startcomponentcleanup`: Initiates the built-in Deployment Image Servicing and Management (DISM) tool to clean up the Windows component store. This helps reduce the size of the WinSxS folder.
 
+# Reset Network Stack
+> CLI
+
+1. `ipconfig /release && ipconfig /flushdns && ipconfig /renew  && netsh int ip reset`
+
+* This will disconnect you but the use of && means you can type multiple commands including the renewal command to restore the connection.
+
+2. `netsh winsock reset`
+
+
 # Event Viewer Logs
 * You can see the **REPEATABLE and EDITABLE** table formats and object modifications which determine your output
 
