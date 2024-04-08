@@ -3,6 +3,7 @@
 * Then use the Start-Process to begin the installation with various syntax such as -silent, -quiet, etc
 * You can modify the folder and path that gets created
 * You can host your own files to be downloaded on your company website; **EX:** _https://mspcompany.com/files/filename.exe_
+* Typically does NOT WORK with cloud download links, like OneDrive shares, even with direct URLs to those files
 
 # Generic *.EXE Install
 
