@@ -51,9 +51,9 @@ _Displays 50 most recent "Error" events_
 >PS
 
 ### - Installed MSI/EXE
-`Get-WmiObject -Class Win32_Product | Select-Object Name, Version, InstallLocation | Format-Table -wrap`
+`Get-WmiObject -Class Win32_Product | Select-Object Name, Version, InstallLocation | Sort-Object Name | Format-Table -wrap`
 
-`Get-WmiObject -Class Win32_Product | Format-Table -wrap`
+`Get-WmiObject -Class Win32_Product | Sort-Object Name | Format-Table -wrap`
 
 * _NOTE: may take some time to display results_
 
