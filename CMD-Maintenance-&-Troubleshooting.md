@@ -63,6 +63,6 @@ _Displays 50 most recent "Error" events_
 ### - Installed Apps/Store-Ware
 >PS
 
-'Get-AppxPackage | Format-Table -wrap'
+'Get-AppxPackage | Sort-Object -Property Name | Format-Table -Wrap'
 
 ![image](https://github.com/Neilitlib/MSP-Simple-Commands/assets/156208958/a4501bb5-c87e-427d-9d21-7893b8ec4c45)
