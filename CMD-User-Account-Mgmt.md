@@ -39,7 +39,7 @@ _Now the IT Domain Admin account is unlocked || now the IT Domain Admin is sad_ 
 ### - Delete
 `Remove-ADUser -Identity jdoe -Confirm:$false`
 
-_Now the user "jdoe" is sad_ 😒 
+_There never was a "jdoe", now if you'll excuse me I have work to do..._ 
 
 ***
 
