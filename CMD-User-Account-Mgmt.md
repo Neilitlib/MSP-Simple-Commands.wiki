@@ -14,12 +14,6 @@ _Their UserPrincipalName may be either jdoe@domain.com -or- jdoe@domain.local de
 
 _User **MUST CHANGE PASSWORD** from Welcome1! at first login (otherwise same as above)_
 
-
-### - Delete
-`Remove-ADUser -Identity jdoe -Confirm:$false`
-
-_Now the user "jdoe" is sad_ 😒 
-
 ### - Password Reset/Change
 `Set-ADAccountPassword -Identity "UsersName" -NewPassword (ConvertTo-SecureString -AsPlainText "NewPasswordHere" -Force) -Reset`
 
@@ -42,6 +36,10 @@ _Now the IT Domain Admin account is unlocked || now the IT Domain Admin is sad_ 
 
 * Unlock tickets made easy || Employee terminations made easy
 
+### - Delete
+`Remove-ADUser -Identity jdoe -Confirm:$false`
+
+_Now the user "jdoe" is sad_ 😒 
 
 ***
 
