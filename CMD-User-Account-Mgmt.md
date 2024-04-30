@@ -31,10 +31,10 @@ _Replace "**UsersName**" and "**NewPasswordHere**" with your desired username an
 _If you forget, you can get by with a shorter command_ `Search-ADAccount -LockedOut` _but its output is more cumbersome/detailed_
 
 
-### - Unlock/Lock
+### - Unlock/Disable
 `Unlock-ADaccount -Identity UserNameHere`
 
-`Lock-ADAccount -Identity UserNameHere`
+`Disable-ADAccount -Identity UserNameHere`
 
 Ex: `Unlock-ADaccount -Identity ITdomainAdmin` || `Lock-ADAccount -Identity ITdomainAdmin`
 
