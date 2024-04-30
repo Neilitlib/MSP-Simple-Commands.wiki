@@ -36,7 +36,7 @@ _If you forget, you can get by with a shorter command_ `Search-ADAccount -Locked
 
 `Disable-ADAccount -Identity UserNameHere`
 
-Ex: `Unlock-ADaccount -Identity ITdomainAdmin` || `Lock-ADAccount -Identity ITdomainAdmin`
+Ex: `Unlock-ADaccount -Identity ITdomainAdmin` || `Disable-ADAccount -Identity ITdomainAdmin`
 
 _Now the IT Domain Admin account is unlocked || now the IT Domain Admin is sad_ 😒
 
