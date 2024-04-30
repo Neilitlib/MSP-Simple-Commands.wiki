@@ -63,8 +63,8 @@ Ex: `net user ITperson PrevPassGotHacked`
 _Now user "ITperson" can have a login with their new password "PrevPassGotHacked"_
 
 
-### - Admin Rights
-#### * Grant/Revoke (USER)
+### - Admin Rights (Grant/Revoke)
+#### * USER
 `net localgroup administrators /add username`
 
 `net localgroup administrators /delete username`
@@ -73,7 +73,7 @@ Ex: `net localgroup administrators /add ITperson` || `/delete ITperson`
 
 _Now user "ITperson" was granted admin rights || had admin rights revoked_
 
-#### * Grant/Revoke (GROUP)
+#### * LOCALGROUP
 `net localgroup administrators "User Group Name" /add`
 
 `net localgroup administrators "User Group Name" /delete`
@@ -82,7 +82,7 @@ Ex: `net localgroup administrators "domain users" /add` || `"domain users /delet
 
 _Now all "Domain Users" were granted admin rights || had admin rights revoked_
 
-#### * Grant/Revoke (AZURE EMAIL)
+#### * AZURE EMAIL
 `net localgroup administrators /add "AzureAD\employee@company.com"`
 
 `net localgroup administrators /delete "AzureAD\employee@company.com"`
