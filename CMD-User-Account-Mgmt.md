@@ -1,6 +1,6 @@
 # Domain User (ACTIVE DIRECTORY)
 > PS
-### - Create & Set Password
+### - Create & Set Static PW
 `New-ADUser -Name "John Doe" -GivenName John -Surname Doe -SamAccountName jdoe -UserPrincipalName jdoe@domain.com -Enabled $true -AccountPassword (ConvertTo-SecureString "AmazeB@11$" -AsPlainText -Force)`
 
 _Now the user "jdoe" has been created with the password "AmazeB@11$"_
@@ -9,12 +9,12 @@ _They have a display name of John Doe_
 
 _Their UserPrincipalName may be either jdoe@domain.com -or- jdoe@domain.local depending on your environment_
 
-### - Create & Change Password
+### - Create & Prompt PW Change
 `New-ADUser -Name "John Doe" -GivenName John -Surname Doe -SamAccountName jdoe -UserPrincipalName jdoe@domain.local -Enabled $true -AccountPassword (ConvertTo-SecureString "Welcome1!" -AsPlainText -Force) -ChangePasswordAtLogon $true`
 
 _User **MUST CHANGE PASSWORD** from Welcome1! at first login (otherwise same as above)_
 
-### - Password Reset/Change
+### - Reset PW to Static
 `Set-ADAccountPassword -Identity "UsersName" -NewPassword (ConvertTo-SecureString -AsPlainText "NewPasswordHere" -Force) -Reset`
 
 _Replace "**UsersName**" and "**NewPasswordHere**" with your desired username and password_
