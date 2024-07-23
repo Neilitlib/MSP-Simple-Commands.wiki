@@ -68,6 +68,13 @@
 
 `$folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; $uri = "https://download.mozilla.org/?product=firefox-latest&os=win64&lang=en-US"; $filePath = Join-Path -Path $folderPath -ChildPath "Firefox.exe"; Invoke-WebRequest -Uri $uri -OutFile $filePath; Start-Process -FilePath $filePath -ArgumentList "-ms"`
 
+
+### Nitro PDF PRO
+> PS
+
+`$folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; Invoke-WebRequest -Uri "https://downloads.gonitro.com/professional_14.26.1.0/en/nls/nitro_pro14_x64.msi" -OutFile "C:\apps\nitro_pro14_x64.msi"; Start-Process -FilePath "msiexec.exe" -ArgumentList "/i "C:\apps\nitro_pro14_x64.msi" /qn" -Wait`
+
+
 ### RingCentral
 > PS
 
