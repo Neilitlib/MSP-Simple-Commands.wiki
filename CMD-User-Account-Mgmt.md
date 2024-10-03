@@ -55,12 +55,18 @@ Ex: `net user ITperson SuperSecret /add` || `net user ITperson /delete`
 _Now "ITperson" can have a local login with the password "SuperSecret" || now "ITperson" is sad_ 😒
 
 
-### - Password Reset/Change
+### - Password Reset/Change/Static
 `net user username newpassword`
 
 Ex: `net user ITperson PrevPassGotHacked`
 
 _Now user "ITperson" can have a login with their new password "PrevPassGotHacked"_
+
+`wmic useraccount where "Name='username'" set PasswordExpires=false`
+
+EX: `wmic useraccount where "Name='ITperson'" set PasswordExpires=false`
+
+_Now user "ITperson" can have bad security by ensuring their password never expires and changes_
 
 
 ### - Admin Rights (Grant/Revoke)
