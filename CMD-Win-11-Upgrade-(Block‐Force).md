@@ -35,19 +35,41 @@ In summary, these commands configure Windows Update to target the `22H2` version
 
 1. `Set-ExecutionPolicy Bypass -Force -Confirm:$false; Install-PackageProvider -Name NuGet -Force -Confirm:$false; Install-Module PSWindowsUpdate -Force -Confirm:$false`
 
-2. `Import-Module PSWindowsUpdate; $dir = 'C:\temp\Win11'; New-Item -ItemType Directory -Path $dir; $webClient = New-Object System.Net.WebClient; $url = 'https://go.microsoft.com/fwlink/?linkid=2171764'; $file = "$($dir)\Windows11InstallationAssistant.exe"; $webClient.DownloadFile($url,$file); Start-Process -FilePath $file -ArgumentList "/quietinstall /skipeula /auto upgrade /NoRestartUI /copylogs $dir"`
+2. `Import-Module PSWindowsUpdate; $dir = 'C:\temp\Win11'; try { if (-Not (Test-Path -Path $dir)) { New-Item -ItemType Directory -Path $dir -ErrorAction Stop } } catch { Write-Error "Failed to create directory: $_"; exit 1 }; $webClient = New-Object System.Net.WebClient; $url = 'https://go.microsoft.com/fwlink/?linkid=2171764'; $file = "$($dir)\Windows11InstallationAssistant.exe"; try { $webClient.DownloadFile($url, $file) } catch { Write-Error "Failed to download file: $_"; exit 1 }; try { Start-Process -FilePath $file -ArgumentList "/quietinstall /skipeula /autoupgrade /NoRestartUI /copylogs $dir" -ErrorAction Stop } catch { Write-Error "Failed to start process: $_"; exit 1 }`
 
 ***
 This PowerShell script performs the following actions:
-1. `Import-Module PSWindowsUpdate`: This command imports the `PSWindowsUpdate` module into the current PowerShell session. This module provides cmdlets to manage Windows Updates.
-2. `$dir = 'C:\temp\Win11'; New-Item -ItemType Directory -Path $dir`: These commands create a new directory at the path `C:\temp\Win11`.
-3. `$webClient = New-Object System.Net.WebClient`: This command creates a new instance of the `WebClient` class, which provides common methods for sending data to and receiving data from a resource identified by a URI.
-4. `$url = 'https://go.microsoft.com/fwlink/?linkid=2171764'`: This command sets the `$url` variable to the URL of the Windows 11 Installation Assistant.
-5. `$file = "$($dir)\Windows11InstallationAssistant.exe"`: This command sets the `$file` variable to the path where the Windows 11 Installation Assistant will be downloaded.
-6. `$webClient.DownloadFile($url,$file)`: This command downloads the file from the URL stored in `$url` and saves it to the location stored in `$file`.
-7. `Start-Process -FilePath $file -ArgumentList "/quietinstall /skipeula /auto upgrade /NoRestartUI /copylogs $dir"`: This command starts the Windows 11 Installation Assistant with several arguments that control its behavior:
-   - `/quietinstall`: Runs the installer in the background.
-   - `/skipeula`: Skips the End User License Agreement (EULA).
-   - `/auto upgrade`: Automatically upgrades the system to Windows 11.
-   - `/NoRestartUI`: Does not display the restart dialog.
-   - `/copylogs $dir`: Copies the installation logs to the directory specified in `$dir`.
+Sure, let's break down the script step-by-step, putting each section of code between single quotes:
+
+1. `'Import-Module PSWindowsUpdate'`:
+   - This command imports the `PSWindowsUpdate` module, which is necessary for managing Windows updates via PowerShell.
+
+2. `'$dir = 'C:\temp\Win11''`:
+   - This line sets the variable `$dir` to the path `C:\temp\Win11`, which will be used to store the downloaded file.
+
+3. `'try { if (-Not (Test-Path -Path $dir)) { New-Item -ItemType Directory -Path $dir -ErrorAction Stop } } catch { Write-Error "Failed to create directory: $_"; exit 1 }'`:
+   - **try**: Starts a block of code that will attempt to execute.
+   - **if (-Not (Test-Path -Path $dir))**: Checks if the directory specified by `$dir` does not exist.
+   - **New-Item -ItemType Directory -Path $dir -ErrorAction Stop**: Creates the directory if it does not exist, and stops execution if an error occurs.
+   - **catch { Write-Error "Failed to create directory: $_"; exit 1 }**: If an error occurs during directory creation, it writes an error message and exits the script with code 1.
+
+4. `'$webClient = New-Object System.Net.WebClient'`:
+   - This line creates a new instance of the `System.Net.WebClient` class, which will be used to download files from the web.
+
+5. `'$url = 'https://go.microsoft.com/fwlink/?linkid=2171764''`:
+   - Sets the variable `$url` to the URL of the file to be downloaded.
+
+6. `'$file = "$($dir)\Windows11InstallationAssistant.exe"'`:
+   - Sets the variable `$file` to the path where the downloaded file will be saved, combining `$dir` and the filename.
+
+7. `'try { $webClient.DownloadFile($url, $file) } catch { Write-Error "Failed to download file: $_"; exit 1 }'`:
+   - **try**: Starts a block of code that will attempt to execute.
+   - **$webClient.DownloadFile($url, $file)**: Downloads the file from the URL specified by `$url` and saves it to the path specified by `$file`.
+   - **catch { Write-Error "Failed to download file: $_"; exit 1 }**: If an error occurs during the download, it writes an error message and exits the script with code 1.
+
+8. `'try { Start-Process -FilePath $file -ArgumentList "/quietinstall /skipeula /autoupgrade /NoRestartUI /copylogs $dir" -ErrorAction Stop } catch { Write-Error "Failed to start process: $_"; exit 1 }'`:
+   - **try**: Starts a block of code that will attempt to execute.
+   - **Start-Process -FilePath $file -ArgumentList "/quietinstall /skipeula /autoupgrade /NoRestartUI /copylogs $dir" -ErrorAction Stop**: Starts the process to run the downloaded file with the specified arguments, and stops execution if an error occurs.
+   - **catch { Write-Error "Failed to start process: $_"; exit 1 }**: If an error occurs during the process start, it writes an error message and exits the script with code 1.
+
+This script ensures that each step is executed correctly and handles errors gracefully, providing clear error messages and exiting if something goes wrong.
