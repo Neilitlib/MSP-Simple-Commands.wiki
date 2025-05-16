@@ -1,4 +1,4 @@
-### #Download with
+#Download with
 `curl -fsSL https://tailscale.com/install.sh | sh`
 
 #If installed and repurposing
