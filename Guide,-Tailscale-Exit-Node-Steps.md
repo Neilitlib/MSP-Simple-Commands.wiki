@@ -33,10 +33,10 @@
 #This is where you need to know the local IP scheme & Range
 #You can advertise multiple routes with a comma
 
-     -multiple subnets-
+Multiple subnets
 `sudo tailscale set --advertise-routes=192.0.2.0/24,198.51.100.0/24`
 
-     -just one subnet-
+Just one subnet
 `sudo tailscale set --advertise-routes=10.0.1.0/24`
 
 #Go to the admin console in the tailscale website
