@@ -7,12 +7,13 @@
 
 # Generic *.EXE Install
 
-`$folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; Invoke-WebRequest -Uri "http://www.website.com/software.EXE" -OutFile "C:\apps\software.EXE"; Start-Process -FilePath "C:\apps\software.EXE" -ArgumentList "/silent /install"`
+`$folderPath = "C:\apps"; $url = "http://www.website.com/software.EXE"; $outputFile = "C:\apps\software.EXE"; if (!(Test-Path -Path $folderPath)) { New-Item -ItemType directory -Path $folderPath }; (New-Object System.Net.WebClient).DownloadFile($url, $outputFile); Start-Process -FilePath $outputFile -ArgumentList "/silent /install"`
 
 
 # Generic *.MSI Install
 
-`$folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; Invoke-WebRequest -Uri "http://www.website.com/software.MSI" -OutFile "C:\apps\software.MSI"; Start-Process -FilePath "msiexec.exe" -ArgumentList "/i "C:\apps\software.MSI" /quiet /silent" -Wait`
+`
+$folderPath = "C:\apps"; $url = "http://www.website.com/software.MSI"; $outputFile = "C:\apps\software.MSI"; if (!(Test-Path -Path $folderPath)) { New-Item -ItemType directory -Path $folderPath }; (New-Object System.Net.WebClient).DownloadFile($url, $outputFile); Start-Process -FilePath "msiexec.exe" -ArgumentList "/i $outputFile /quiet /silent" -Wait`
 
 ### Active Directory Lightweight Directory Services – Windows Feature 
 > PS
@@ -28,18 +29,18 @@
 ### Adobe  
 > PS  
 
-`$folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; Invoke-WebRequest -Uri ftp://ftp.adobe.com/pub/adobe/reader/win/AcrobatDC/2001320064/AcroRdrDC2001320064_en_US.exe -OutFile C:\apps\AcroRdrDC2001320064_en_US.exe; Start-Process -FilePath "C:\apps\AcroRdrDC2001320064_en_US.exe" -ArgumentList "--silent --install"`
+`folderPath = "C:\apps"; $url = "ftp://ftp.adobe.com/pub/adobe/reader/win/AcrobatDC/2001320064/AcroRdrDC2001320064_en_US.exe"; $outputFile = "C:\apps\AcroRdrDC2001320064_en_US.exe"; if (!(Test-Path -Path $folderPath)) { New-Item -ItemType directory -Path $folderPath }; (New-Object System.Net.WebClient).DownloadFile($url, $outputFile); Start-Process -FilePath $outputFile -ArgumentList "--silent --install"`
 > _The exact address is subject to change depending on the version you need, or simply host your own file on your company website._
 
 ### Chrome 
 > PS
 
-`$folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; Invoke-WebRequest -Uri http://dl.google.com/chrome/install/latest/chrome_installer.exe -OutFile C:\apps\chrome_installer.exe; Start-Process -FilePath "C:\apps\chrome_installer.exe" -ArgumentList "/silent /install"`  
+`$folderPath = "C:\apps"; $url = "http://dl.google.com/chrome/install/latest/chrome_installer.exe"; $outputFile = "C:\apps\chrome_installer.exe"; if (!(Test-Path -Path $folderPath)) { New-Item -ItemType directory -Path $folderPath }; (New-Object System.Net.WebClient).DownloadFile($url, $outputFile); Start-Process -FilePath $outputFile -ArgumentList "/silent /install"`  
 
 ### Libre Office   
 > PS
 
-`$LibreOfficeUri = "https://downloadarchive.documentfoundation.org/libreoffice/old/7.3.7.2/win/x86_64/LibreOffice_7.3.7.2_Win_x64.msi"; $LibreOfficeInstaller = "$env:TEMP\LibreOffice.msi"; Invoke-WebRequest -Uri $LibreOfficeUri -OutFile $LibreOfficeInstaller; Start-Process -FilePath "msiexec.exe" -ArgumentList "/i $LibreOfficeInstaller /quiet" -Wait`
+`$LibreOfficeUri = "https://downloadarchive.documentfoundation.org/libreoffice/old/7.3.7.2/win/x86_64/LibreOffice_7.3.7.2_Win_x64.msi"; $LibreOfficeInstaller = "$env:TEMP\LibreOffice.msi"; (New-Object System.Net.WebClient).DownloadFile($LibreOfficeUri, $LibreOfficeInstaller); Start-Process -FilePath "msiexec.exe" -ArgumentList "/i $LibreOfficeInstaller /quiet" -Wait`
 > _The exact address is subject to change depending on the version you need, or simply host your own file on your company website._
 
 `Write-Output "INFO: Setting Libre Office as default app for ALL CURRENT-EXISTING USERS (NOT Future-New Users), to handle old & new Word, Excel, and PowerPoint file formats"; $WordRegKey = "Registry::HKEY_CLASSES_ROOT\.doc"; $ExcelRegKey = "Registry::HKEY_CLASSES_ROOT\.xls"; $PowerPointRegKey = "Registry::HKEY_CLASSES_ROOT\.ppt"; $WordRegKeyX = "Registry::HKEY_CLASSES_ROOT\.docx"; $ExcelRegKeyX = "Registry::HKEY_CLASSES_ROOT\.xlsx"; $PowerPointRegKeyX = "Registry::HKEY_CLASSES_ROOT\.pptx"; if (!(Test-Path $WordRegKey)) { New-Item -Path $WordRegKey -Force | Out-Null }; Set-ItemProperty -Path $WordRegKey -Name "(Default)" -Value "LibreOffice.WriterDocument.1"; if (!(Test-Path $ExcelRegKey)) { New-Item -Path $ExcelRegKey -Force | Out-Null }; Set-ItemProperty -Path $ExcelRegKey -Name "(Default)" -Value "LibreOffice.CalcDocument.1"; if (!(Test-Path $PowerPointRegKey)) { New-Item -Path $PowerPointRegKey -Force | Out-Null }; Set-ItemProperty -Path $PowerPointRegKey -Name "(Default)" -Value "LibreOffice.ImpressDocument.1"; if (!(Test-Path $WordRegKeyX)) { New-Item -Path $WordRegKeyX -Force | Out-Null }; Set-ItemProperty -Path $WordRegKeyX -Name "(Default)" -Value "LibreOffice.WriterDocument.1"; if (!(Test-Path $ExcelRegKeyX)) { New-Item -Path $ExcelRegKeyX -Force | Out-Null }; Set-ItemProperty -Path $ExcelRegKeyX -Name "(Default)" -Value "LibreOffice.CalcDocument.1"; if (!(Test-Path $PowerPointRegKeyX)) { New-Item -Path $PowerPointRegKeyX -Force | Out-Null }; Set-ItemProperty -Path $PowerPointRegKeyX -Name "(Default)" -Value "LibreOffice.ImpressDocument.1"; Write-Output "INFO: Done!"` 
@@ -78,10 +79,10 @@
 ### RingCentral
 > PS
 
-`$folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; Invoke-WebRequest -Uri https://app.ringcentral.com/download/RingCentral.exe -OutFile C:\apps\RingCentral.exe; Start-Process -FilePath "C:\apps\RingCentral.exe" -ArgumentList "/silent /install"`
+`if (!(Test-Path -Path "C:\apps")) { New-Item -ItemType directory -Path "C:\apps" }; (New-Object System.Net.WebClient).DownloadFile("https://app.ringcentral.com/download/RingCentral.exe", "C:\apps\RingCentral.exe"); Start-Process -FilePath "C:\apps\RingCentral.exe" -ArgumentList "/silent /install"`
 
 ### Teams for Work/School  
 > PS  
 
-`Get-AppxPackage -Name MicrosoftTeams* | Remove-AppxPackage -AllUsers; Get-AppxProvisionedPackage -Online | Where-Object { $_.PackageName -like "*MicrosoftTeams*" } | Remove-AppxProvisionedPackage -Online -Verbose; $folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; Invoke-WebRequest -Uri https://statics.teams.cdn.office.net/production-windows/1.6.00.22378/TeamsSetup.exe -OutFile C:\apps\TeamsSetup.exe; Start-Process -FilePath "C:\apps\TeamsSetup.exe" -ArgumentList "-s" -Wait`
+`Get-AppxPackage -Name MicrosoftTeams* | Remove-AppxPackage -AllUsers; Get-AppxProvisionedPackage -Online | Where-Object { $_.PackageName -like "*MicrosoftTeams*" } | Remove-AppxProvisionedPackage -Online -Verbose; $folderPath = "C:\apps"; $url = "https://statics.teams.cdn.office.net/evergreen-assets/DesktopClient/MSTeamsSetup.exe"; $outputFile = "C:\apps\TeamsSetup.exe"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; (New-Object System.Net.WebClient).DownloadFile($url, $outputFile); Start-Process -FilePath $outputFile -ArgumentList "-s" -Wait`
 > _The exact address is subject to change depending on the version you need, or simply host your own file on your company website._
