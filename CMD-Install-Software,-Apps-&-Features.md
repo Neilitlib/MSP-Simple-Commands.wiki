@@ -55,25 +55,26 @@ $folderPath = "C:\apps"; $url = "http://www.website.com/software.MSI"; $outputFi
 ### FreeFileSync  
 > PS  
 
-`$folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; $filePath = Join-Path -Path $folderPath -ChildPath "FreeFileSync_13.0_Windows_Setup.exe"; Invoke-WebRequest -Uri https://freefilesync.org/download/FreeFileSync_13.0_Windows_Setup.exe -OutFile $filePath; Start-Process -FilePath $filePath -ArgumentList "/install"`
+`$folderPath = "C:\apps"; $url = "https://freefilesync.org/download/FreeFileSync_13.0_Windows_Setup.exe"; $filePath = Join-Path -Path $folderPath -ChildPath "FreeFileSync_13.0_Windows_Setup.exe"; if (!(Test-Path -Path $folderPath)) { New-Item -ItemType directory -Path $folderPath }; (New-Object System.Net.WebClient).DownloadFile($url, $filePath); Start-Process -FilePath $filePath -ArgumentList "/install"`
 > _The exact address is subject to change depending on the version you need, or simply host your own file on your company website._
 
 ### FileZilla   
 > PS   
 
-`$folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; Invoke-WebRequest -Uri https://download.filezilla-project.org/client/FileZilla_3.65.0_win64-setup.exe -OutFile C:\apps\FileZilla_3.65.0_win64-setup.exe; Start-Process -FilePath "C:\apps\FileZilla_3.65.0_win64-setup.exe" -ArgumentList "/silent /install"`
+`$folderPath = "C:\apps"; $url = "https://download.filezilla-project.org/client/FileZilla_3.65.0_win64-setup.exe"; $outputFile = "C:\apps\FileZilla_3.65.0_win64-setup.exe"; if (!(Test-Path -Path $folderPath)) { New-Item -ItemType directory -Path $folderPath }; (New-Object System.Net.WebClient).DownloadFile($url, $outputFile); Start-Process -FilePath $outputFile -ArgumentList "/silent /install"`
 > _The exact address is subject to change depending on the version you need, or simply host your own file on your company website._
 
 ### FireFox 
 > PS
 
-`$folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; $uri = "https://download.mozilla.org/?product=firefox-latest&os=win64&lang=en-US"; $filePath = Join-Path -Path $folderPath -ChildPath "Firefox.exe"; Invoke-WebRequest -Uri $uri -OutFile $filePath; Start-Process -FilePath $filePath -ArgumentList "-ms"`
+`$folderPath = "C:\apps"; $url = "https://download.mozilla.org/?product=firefox-latest&os=win64&lang=en-US"; $filePath = Join-Path -Path $folderPath -ChildPath "Firefox.exe"; if (!(Test-Path -Path $folderPath)) { New-Item -ItemType directory -Path $folderPath }; (New-Object System.Net.WebClient).DownloadFile($url, $filePath); Start-Process -FilePath $filePath -ArgumentList "-ms"`
 
 
 ### Nitro PDF PRO
 > PS
 
-`$folderPath = "C:\apps"; if(!(Test-Path -Path $folderPath )) { New-Item -ItemType directory -Path $folderPath }; Invoke-WebRequest -Uri "https://downloads.gonitro.com/professional_14.26.1.0/en/nls/nitro_pro14_x64.msi" -OutFile "C:\apps\nitro_pro14_x64.msi"; Start-Process -FilePath "msiexec.exe" -ArgumentList "/i "C:\apps\nitro_pro14_x64.msi" /qn" -Wait`
+`
+$folderPath = "C:\apps"; $url = "https://downloads.gonitro.com/professional_14.26.1.0/en/nls/nitro_pro14_x64.msi"; $outputFile = "C:\apps\nitro_pro14_x64.msi"; if (!(Test-Path -Path $folderPath)) { New-Item -ItemType directory -Path $folderPath }; (New-Object System.Net.WebClient).DownloadFile($url, $outputFile); Start-Process -FilePath "msiexec.exe" -ArgumentList "/i $outputFile /qn" -Wait`
 
 
 ### RingCentral
