@@ -7,7 +7,7 @@ _Reverts changes on Reboot. Very useful for user-apps when user profiles are red
 
 _The `subst` command in Windows is used to associate a path with a drive letter, creating a virtual drive. When you run the command `subst Z: C:\`, it creates a virtual drive `Z:` that points to the root directory of the `C:` drive. Essentially, `Z:` will act as a shortcut to `C:\`. If you navigate to `Z:`, you’ll see the contents of `C:\` as if you were directly accessing the `C:` drive. This can be useful for simplifying access to frequently used directories as well._
 
-# Set Desktop Background
+# Set Desktop Background 
 > PS
 
 ### SET at login
