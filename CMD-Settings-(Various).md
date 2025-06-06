@@ -19,8 +19,6 @@ _The `subst` command in Windows is used to associate a path with a drive letter,
 `$Data=@{DownloadDirectory="C:\\temp";RegKeyPath='HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\PersonalizationCSP'};Remove-Item-Path $Data.DownloadDirectory-Recurse-Force-ErrorAction SilentlyContinue;Remove-ItemProperty-Path $Data.RegKeyPath-Name 'DesktopImageStatus'-ErrorAction SilentlyContinue;Remove-ItemProperty-Path $Data.RegKeyPath-Name 'LockScreenImageStatus'-ErrorAction SilentlyContinue;Remove-ItemProperty-Path $Data.RegKeyPath-Name 'DesktopImagePath'-ErrorAction SilentlyContinue;Remove-ItemProperty-Path $Data.RegKeyPath-Name 'DesktopImageUrl'-ErrorAction SilentlyContinue;Remove-ItemProperty-Path $Data.RegKeyPath-Name 'LockScreenImagePath'-ErrorAction SilentlyContinue;Remove-ItemProperty-Path $Data.RegKeyPath-Name 'LockScreenImageUrl'-ErrorAction SilentlyContinue;`
 
 
-_Centered & Stretched image settings. Can use SMB to push files or Invoke-Webrequest to download them._
-
 ### Explanation:
 - **Registry Path Check**: Added a check to ensure the registry path exists before attempting to set the wallpaper.
 - **Direct Application**: Applies the wallpaper setting for the current user directly after modifying the registry for all users.
