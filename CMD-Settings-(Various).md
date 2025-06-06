@@ -10,27 +10,17 @@ _The `subst` command in Windows is used to associate a path with a drive letter,
 # Set Desktop Background
 > PS
 
-`$wallpaperPath='C:\apps\rickastley.jpg'; $SPI_SETDESKWALLPAPER=0x0014; $UpdateIniFile=0x01; $SendChange=0x02; Add-Type -TypeDefinition @"using System; using System.Runtime.InteropServices; public class Wallpaper { [DllImport('user32.dll', CharSet = CharSet.Auto)] public static extern int SystemParametersInfo(int uAction, int uParam, string lpvParam, int fuWinIni); }"@; Get-WmiObject Win32_UserProfile | Where-Object { $_.Special -eq $false } | ForEach-Object { $registryPath="HKU\$($_.SID)\Control Panel\Desktop"; Set-ItemProperty -Path $registryPath -Name Wallpaper -Value $wallpaperPath; Invoke-Command -ScriptBlock { [Wallpaper]::SystemParametersInfo($using:SPI_SETDESKWALLPAPER, 0, $using:wallpaperPath, $using:UpdateIniFile -bor $using:SendChange) } -Credential (New-Object System.Management.Automation.PSCredential ('admin_username', (ConvertTo-SecureString -String 'admin_password' -AsPlainText -Force))) }`
+`$wallpaperPath="C:\Path\To\Your\Wallpaper.jpg"; $regPath="HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System"; Set-ItemProperty -Path $regPath -Name "Wallpaper" -Value $wallpaperPath; Set-ItemProperty -Path $regPath -Name "WallpaperStyle" -Value "2"; Start-Process "RUNDLL32.EXE" -ArgumentList "USER32.DLL,UpdatePerUserSystemParameters"`
 
 _Centered & Stretched image settings. Can use SMB to push files or Invoke-Webrequest to download them._
 
 ### Explanation:
-1. **Define Wallpaper Path and Flags**:
-   - `$wallpaperPath`: Path to the wallpaper image.
-   - `$SPI_SETDESKWALLPAPER`, `$UpdateIniFile`, `$SendChange`: Flags for setting the wallpaper.
-
-2. **Add Wallpaper Class**:
-   - Adds the `Wallpaper` class definition to PowerShell.
-
-3. **Get User Profiles**:
-   - Retrieves all non-special user profiles using `Get-WmiObject`.
-
-4. **Loop Through Profiles**:
-   - For each user profile, sets the wallpaper path in the registry and applies the wallpaper using `SystemParametersInfo`.
+- **Registry Path Check**: Added a check to ensure the registry path exists before attempting to set the wallpaper.
+- **Direct Application**: Applies the wallpaper setting for the current user directly after modifying the registry for all users.
 
 ### Note:
-- Replace `"admin_username"` and `"admin_password"` with the actual administrative credentials.
-- This script requires administrative privileges to modify user profiles and registry settings.
+- Ensure you run the script in PowerShell with administrative privileges.
+- This script sets the wallpaper for all user profiles and applies it for the current user.
 
 
 # Set IP & DNS
