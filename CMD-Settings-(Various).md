@@ -10,7 +10,7 @@ _The `subst` command in Windows is used to associate a path with a drive letter,
 # Set Desktop Background
 > PS
 
-`$wallpaperPath="C:\Path\To\Your\Wallpaper.jpg"; $regPath="HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System"; Set-ItemProperty -Path $regPath -Name "Wallpaper" -Value $wallpaperPath; Set-ItemProperty -Path $regPath -Name "WallpaperStyle" -Value "2"; Start-Process "RUNDLL32.EXE" -ArgumentList "USER32.DLL,UpdatePerUserSystemParameters"`
+`$wallpaperPath="C:\apps\rickastley.jpg"; $regPath="HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System"; Set-ItemProperty -Path $regPath -Name "Wallpaper" -Value $wallpaperPath; Set-ItemProperty -Path $regPath -Name "WallpaperStyle" -Value "2"; Start-Process "RUNDLL32.EXE" -ArgumentList "USER32.DLL,UpdatePerUserSystemParameters"`
 
 _Centered & Stretched image settings. Can use SMB to push files or Invoke-Webrequest to download them._
 
