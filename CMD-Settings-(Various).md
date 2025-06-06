@@ -10,38 +10,27 @@ _The `subst` command in Windows is used to associate a path with a drive letter,
 # Set Desktop Background
 > PS
 
-`Add-Type -TypeDefinition "using System; using System.Runtime.InteropServices; public class Wallpaper { [DllImport(`"user32.dll`", CharSet = CharSet.Auto)] public static extern int SystemParametersInfo(int uAction, int uParam, string lpvParam, int fuWinIni); }"; $SPI_SETDESKWALLPAPER=0x0014; $UpdateIniFile=0x01; $SendChange=0x02; $wallpaperPath='C:\apps\BackGroundImage.jpg'; [Wallpaper]::SystemParametersInfo($SPI_SETDESKWALLPAPER, 0, $wallpaperPath, $UpdateIniFile -bor $SendChange)`
+`$wallpaperPath='C:\apps\rickastley.jpg'; $SPI_SETDESKWALLPAPER=0x0014; $UpdateIniFile=0x01; $SendChange=0x02; Add-Type -TypeDefinition @"using System; using System.Runtime.InteropServices; public class Wallpaper { [DllImport("user32.dll", CharSet = CharSet.Auto)] public static extern int SystemParametersInfo(int uAction, int uParam, string lpvParam, int fuWinIni); }"@; Get-WmiObject Win32_UserProfile | Where-Object { $_.Special -eq $false } | ForEach-Object { $registryPath="HKU\$($_.SID)\Control Panel\Desktop"; Set-ItemProperty -Path $registryPath -Name Wallpaper -Value $wallpaperPath; Invoke-Command -ScriptBlock { [Wallpaper]::SystemParametersInfo($using:SPI_SETDESKWALLPAPER, 0, $using:wallpaperPath, $using:UpdateIniFile -bor $using:SendChange) } -Credential (New-Object System.Management.Automation.PSCredential ("admin_username", (ConvertTo-SecureString -String "admin_password" -AsPlainText -Force))) }`
 
 _Centered & Stretched image settings. Can use SMB to push files or Invoke-Webrequest to download them._
 
 ### Explanation:
-1. **Add-Type -TypeDefinition**:
-   - This command adds a new type definition to the PowerShell session. It allows you to define a new class in C# within PowerShell.
+1. **Define Wallpaper Path and Flags**:
+   - `$wallpaperPath`: Path to the wallpaper image.
+   - `$SPI_SETDESKWALLPAPER`, `$UpdateIniFile`, `$SendChange`: Flags for setting the wallpaper.
 
-2. **Type Definition**:
-   - The type definition is a C# class named `Wallpaper`. This class contains a method `SystemParametersInfo` which is imported from the `user32.dll` library using the `DllImport` attribute. This method is used to change system parameters, such as the desktop wallpaper.
+2. **Add Wallpaper Class**:
+   - Adds the `Wallpaper` class definition to PowerShell.
 
-3. **DllImport**:
-   - The `DllImport` attribute specifies the external method `SystemParametersInfo` from the `user32.dll` library. The `CharSet = CharSet.Auto` ensures the correct character encoding is used.
+3. **Get User Profiles**:
+   - Retrieves all non-special user profiles using `Get-WmiObject`.
 
-4. **SystemParametersInfo Method**:
-   - This method takes four parameters:
-     - `uAction`: Specifies the action to be taken. In this case, `0x0014` is used to set the desktop wallpaper.
-     - `uParam`: Not used in this context, so it's set to `0`.
-     - `lpvParam`: The path to the wallpaper image file.
-     - `fuWinIni`: Flags to update the INI file and send a change notification to the system.
+4. **Loop Through Profiles**:
+   - For each user profile, sets the wallpaper path in the registry and applies the wallpaper using `SystemParametersInfo`.
 
-5. **Setting Variables**:
-   - `$SPI_SETDESKWALLPAPER = 0x0014`: Action to set the desktop wallpaper.
-   - `$UpdateIniFile = 0x01`: Flag to update the INI file.
-   - `$SendChange = 0x02`: Flag to send a change notification to the system.
-   - `$wallpaperPath = 'C:\apps\rickastley.jpg'`: Path to the wallpaper image file.
-
-6. **Calling the Method**:
-   - `[Wallpaper]::SystemParametersInfo($SPI_SETDESKWALLPAPER, 0, $wallpaperPath, $UpdateIniFile -bor $SendChange)`: This calls the `SystemParametersInfo` method to set the desktop wallpaper to the specified image.
-
-### Summary:
-This script defines a C# class in PowerShell to change the desktop wallpaper to the image located at `C:\apps\rickastley.jpg`. It uses the `SystemParametersInfo` method from the `user32.dll` library to perform this action.
+### Note:
+- Replace `"admin_username"` and `"admin_password"` with the actual administrative credentials.
+- This script requires administrative privileges to modify user profiles and registry settings.
 
 
 # Set IP & DNS
