@@ -11,6 +11,7 @@ _The `subst` command in Windows is used to associate a path with a drive letter,
 > PS
 
 ### SET at login
+
 `$Data = @{
     WallpaperURL              = "https://wallpapersok.com/images/hd/pop-star-rick-astley-in-concert-th6vqytajjixfuqj.jpg" # Change to your fitting
     LockscreenURL             = "https://wallpapersok.com/images/hd/pop-star-rick-astley-in-concert-th6vqytajjixfuqj.jpg" # Change to your fitting
@@ -35,7 +36,8 @@ New-ItemProperty -Path $Data.RegKeyPath -Name 'LockScreenImageStatus' -Value $Da
 New-ItemProperty -Path $Data.RegKeyPath -Name 'DesktopImagePath' -Value $WallpaperDest -PropertyType STRING -Force | Out-Null
 New-ItemProperty -Path $Data.RegKeyPath -Name 'DesktopImageUrl' -Value $WallpaperDest -PropertyType STRING -Force | Out-Null
 New-ItemProperty -Path $Data.RegKeyPath -Name 'LockScreenImagePath' -Value $LockscreenDest -PropertyType STRING -Force | Out-Null
-New-ItemProperty -Path $Data.RegKeyPath -Name 'LockScreenImageUrl' -Value $LockscreenDest -PropertyType STRING -Force | Out-Null`
+New-ItemProperty -Path $Data.RegKeyPath -Name 'LockScreenImageUrl' -Value $LockscreenDest -PropertyType STRING -Force | Out-Null
+`
 
 ### Revert Changes
 `$regPath="HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System"; Remove-ItemProperty -Path $regPath -Name "Wallpaper"; Remove-ItemProperty -Path $regPath -Name "WallpaperStyle"; Start-Process "RUNDLL32.EXE" -ArgumentList "USER32.DLL,UpdatePerUserSystemParameters"`
