@@ -112,12 +112,7 @@ Get-WmiObject -Class Win32_Product | Select-Object Name, Version, InstallLocatio
 $tpm = Get-Tpm; if ($tpm.TpmPresent) { if ($tpm.TpmReady) { $version = $tpm.ManufacturerVersionFull20; if ($version -ge "2.0") { Write-Output "TPM 2.0 or higher is present and ready." } else { Write-Output "TPM is present but not version 2.0 or higher." } } else { Write-Output "TPM is present but not ready." } } else { Write-Output "No TPM found." }`
 
 ### Status, W11 Hardware Compatibility
-
 `
-#!PS
-#timeout=90000
-
-# Check the current operating system
 $osVersion = (Get-CimInstance -ClassName Win32_OperatingSystem).Caption
 
 if ($osVersion -like "*Windows 11*") {
@@ -1352,25 +1347,24 @@ Qualcomm®,Snapdragon™,Microsoft SQ3
 "@ | ConvertFrom-Csv -Header Manufacturer, Series, Model
 
 
-# Retrieve the processor name
+
 $Proc = (Get-CimInstance -ClassName Win32_Processor).name
 
-# Retrieve TPM information
+
 $tpm = Get-Tpm
 
-# Check if TPM is present, ready, and version 2.0 or higher
+
 $ostpm = $tpm.tpmpresent -and $tpm.TpmReady -and ($tpm.ManufacturerVersionFull20 -ge "2.0")
 
-# Check if the processor is in the list of supported models
+
 $osprocessor = $Models | Where-Object { $Proc -like "*$($_.Model)*" }
 
-# Check if the operating system is 64-bit
+
 $os64bit = [Environment]::Is64BitOperatingSystem
 
-# Determine if the processor is supported
+
 $processorCheck = if ($osprocessor) { "Supported" } else { "Unsupported" }
 
-# Debugging information
 Write-Host "TPM Present: $($tpm.tpmpresent)"
 Write-Host "TPM Ready: $($tpm.TpmReady)"
 Write-Host "TPM Version: $($tpm.ManufacturerVersionFull20)"
@@ -1379,7 +1373,6 @@ Write-Host "Processor Check: $processorCheck"
 Write-Host "64-bit OS: $os64bit"
 
 
-# Output the results
 if ($ostpm -and ($processorCheck -eq "Supported") -and $os64bit) {
     Write-Host " "
     Write-Host " * * * SUPPORTED Hardware is present for Windows 11 * * * "
