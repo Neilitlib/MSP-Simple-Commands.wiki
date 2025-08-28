@@ -40,30 +40,16 @@ Set-ExecutionPolicy Bypass -Scope Process -Force; Install-Module -Name PSWindows
 
 ### NOT READY FOR USE, Silent Up2Win11 w/ISO
 #### Multi-Step - READ ALL
-`###NO TPM ISO on SWISS TRANSFER###
-https://www.swisstransfer.com/d/4cd2607f-59cb-4a7f-b3aa-8c0e3312cdf4
-https://dl-flp56zwc.swisstransfer.com/api/download/4cd2607f-59cb-4a7f-b3aa-8c0e3312cdf4/41b2d505-40fc-48fa-a108-4fa8da9ce77e
+* Open POWERSHELL, paste
+`if (-Not (Test-Path -Path "C:\w11")) { New-Item -Path "C:\w11" -ItemType Directory }; (New-Object System.Net.WebClient).DownloadFile("https://URL-OF-THE-ISO.ISO", "C:\w11\w11notpm.iso")`
 
-###OFFICIAL ISO on SWISS TRANSFER###
-https://dl-cg6b4xma.swisstransfer.com/api/download/eda2e886-21f0-46a1-a7da-03d81afc58fb/5322d38d-1bd9-475d-88db-8d4d03157464
-
-###Open POWERSHELL, paste
-if (-Not (Test-Path -Path "C:\w11")) { New-Item -Path "C:\w11" -ItemType Directory }; (New-Object System.Net.WebClient).DownloadFile("https://dl-flp56zwc.swisstransfer.com/api/download/4cd2607f-59cb-4a7f-b3aa-8c0e3312cdf4/41b2d505-40fc-48fa-a108-4fa8da9ce77e", "C:\w11\w11notpm.iso")
-
-###Mount ISO, open COMMAND LINE, change X to mounted drive letter, paste, stays windows 10 until reboot
-X:\setup.exe /Auto Upgrade /DynamicUpdate Disable /ShowOOBE None /Eula Accept /NoReboot /Quiet`
+* mount ISO, open COMMAND LINE, change X to mounted drive letter, paste, stays windows 10 until reboot
+`X:\setup.exe /Auto Upgrade /DynamicUpdate Disable /ShowOOBE None /Eula Accept /NoReboot /Quiet`
 
 ### NOT READY FOR USE, Silent Up2Win11 w/UpAsst
 #### POWERSHELL for TPM2.0 Ready PCs
-`###NO TPM ISO on SWISS TRANSFER###
-https://www.swisstransfer.com/d/4cd2607f-59cb-4a7f-b3aa-8c0e3312cdf4
-https://dl-flp56zwc.swisstransfer.com/api/download/4cd2607f-59cb-4a7f-b3aa-8c0e3312cdf4/41b2d505-40fc-48fa-a108-4fa8da9ce77e
-
-###OFFICIAL ISO on SWISS TRANSFER###
-https://dl-cg6b4xma.swisstransfer.com/api/download/eda2e886-21f0-46a1-a7da-03d81afc58fb/5322d38d-1bd9-475d-88db-8d4d03157464
-
-###Open COMMAND LINE, paste
-mkdir C:\w11a cd C:\w11a wget -UseBasicParsing https://download.microsoft.com/download/6/8/3/683178b7-baac-4b0d-95be-065a945aadee/Windows11InstallationAssistant.exe -OutFile w11a.exe .\w11a.exe /Auto Upgrade /DynamicUpdate Disable /ShowOOBE None /Eula Accept /NoReboot /Quiet`
+* Open COMMAND LINE, paste
+`mkdir C:\w11a cd C:\w11a wget -UseBasicParsing https://download.microsoft.com/download/6/8/3/683178b7-baac-4b0d-95be-065a945aadee/Windows11InstallationAssistant.exe -OutFile w11a.exe .\w11a.exe /Auto Upgrade /DynamicUpdate Disable /ShowOOBE None /Eula Accept /NoReboot /Quiet`
 
 ### Process, Currently Running
 `#maxlength=1000000
