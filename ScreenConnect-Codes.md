@@ -112,9 +112,8 @@ Get-WmiObject -Class Win32_Product | Select-Object Name, Version, InstallLocatio
 $tpm = Get-Tpm; if ($tpm.TpmPresent) { if ($tpm.TpmReady) { $version = $tpm.ManufacturerVersionFull20; if ($version -ge "2.0") { Write-Output "TPM 2.0 or higher is present and ready." } else { Write-Output "TPM is present but not version 2.0 or higher." } } else { Write-Output "TPM is present but not ready." } } else { Write-Output "No TPM found." }`
 
 ### Status, W11 Hardware Compatibility
-`#!PS
-#timeout=90000
-$osVersion = (Get-CimInstance -ClassName Win32_OperatingSystem).Caption
+`$osVersion = (Get-CimInstance -ClassName Win32_OperatingSystem).Caption
+
 if ($osVersion -like "*Windows 11*") {
     Write-Host "Already Running Windows 11"
     Exit 0
@@ -1346,24 +1345,17 @@ Qualcomm®,Snapdragon™,Microsoft SQ2
 Qualcomm®,Snapdragon™,Microsoft SQ3
 "@ | ConvertFrom-Csv -Header Manufacturer, Series, Model
 
-
 $Proc = (Get-CimInstance -ClassName Win32_Processor).name
-
 
 $tpm = Get-Tpm
 
-
 $ostpm = $tpm.tpmpresent -and $tpm.TpmReady -and ($tpm.ManufacturerVersionFull20 -ge "2.0")
-
 
 $osprocessor = $Models | Where-Object { $Proc -like "*$($_.Model)*" }
 
-
 $os64bit = [Environment]::Is64BitOperatingSystem
 
-
 $processorCheck = if ($osprocessor) { "Supported" } else { "Unsupported" }
-
 
 Write-Host "TPM Present: $($tpm.tpmpresent)"
 Write-Host "TPM Ready: $($tpm.TpmReady)"
@@ -1371,8 +1363,6 @@ Write-Host "TPM Version: $($tpm.ManufacturerVersionFull20)"
 Write-Host "Processor: $Proc"
 Write-Host "Processor Check: $processorCheck"
 Write-Host "64-bit OS: $os64bit"
-
-
 
 if ($ostpm -and ($processorCheck -eq "Supported") -and $os64bit) {
     Write-Host " "
