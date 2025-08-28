@@ -74,3 +74,31 @@ tasklist`
 `tskill ProcessID or ProcessName
 `
 
+### Server Time Fix
+`net stop w32time
+w32tm /config /manualpeerlist:us.pool.ntp.org
+net start w32time
+w32tm /config /update
+w32tm /resync /rediscover`
+
+### Set, Awake on AC Power
+`POWERCFG -change -hibernate-timeout-ac 0 && POWERCFG -change -standby-timeout-ac 0 && powercfg /SETACVALUEINDEX SCHEME_CURRENT 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 0
+`
+
+### Set, Detailed BSOD
+`#!PS
+if (-not (Test-Path "HKLM:\SYSTEM\CurrentControlSet\Control\CrashControl\DisplayParameters")) { New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\CrashControl" -Name "DisplayParameters" -Value 1 -PropertyType DWORD } else { Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\CrashControl" -Name "DisplayParameters" -Value 1 }; if (-not (Test-Path "HKLM:\SYSTEM\CurrentControlSet\Control\CrashControl\DisableEmoticon")) { New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\CrashControl" -Name "DisableEmoticon" -Value 1 -PropertyType DWORD } else { Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\CrashControl" -Name "DisableEmoticon" -Value 1 }; $DisplayParametersValue = Get-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\CrashControl" -Name "DisplayParameters"; $DisableEmoticonValue = Get-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\CrashControl" -Name "DisableEmoticon"; Write-Output "DisplayParameters: $($DisplayParametersValue.DisplayParameters)"; Write-Output "DisableEmoticon: $($DisableEmoticonValue.DisableEmoticon)"`
+
+### Set, Hibernation off
+`powercfg -h off`
+
+### Set, RDP DIsable
+`reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Terminal Server" /v fDenyTSConnections /t REG_DWORD /d 1 /f && netsh advfirewall firewall set rule group="remote desktop" new enable=No`
+
+### Set, RDP Enable
+`reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Terminal Server" /v fDenyTSConnections /t REG_DWORD /d 0 /f && netsh advfirewall firewall set rule group="remote desktop" new enable=Yes
+`
+
+
+
+
