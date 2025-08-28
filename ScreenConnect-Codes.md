@@ -1425,4 +1425,39 @@ Search-ADAccount -LockedOut | Select-Object -Property SamAccountName`
 `#!PS
 Import-Module ActiveDirectory; Start-Sleep -Seconds 2; Set-ADUser -Identity "USERNAME" -PasswordNeverExpires $false
 `
+### U-AD, Reset w/Temp PW
+#### Replace 'USER' and 'PassWORD' - User forced to change PW on 1st login
+`#!PS
+$username = "USER"; $newPassword = "PassWORD"; Set-ADAccountPassword -Identity $username -NewPassword (ConvertTo-SecureString -AsPlainText $newPassword -Force) -Reset; Set-ADUser -Identity $username -ChangePasswordAtLogon $true
+`
+
+### U-AD, Unlock
+#### Replace 'USERnameHERE' - unlocks active directory user account
+`#!PS
+$userIdentity = "USERnameHERE"; Unlock-ADAccount -Identity $userIdentity; $user = Get-ADUser -Identity $userIdentity -Properties LockedOut; if ($user.LockedOut -eq $false) { Write-Host "SUCCESS. $userIdentity unlocked." } else { Write-Host "FAILED. $userIdentity still locked." }
+`
+
+### U-Local, Create Admin
+#### Substitute x2 USER and substitute P@$$W0RD - creates local admin user
+`net user USER POSSWARD /add && net localgroup administrators /add USER`
+
+### U-Local, Create UAC Admin
+#### PW Never Expires, Can't logon to machines, Replace POSSWARD and change username if desired.
+`#!PS
+$user="UACadmin"; $pass="POSSWARD"; try {net user $user $pass /add; Write-Host "User created"} catch {Write-Host "User creation failed: $_"; exit 1}; try {net localgroup administrators $user /add; Write-Host "Added to Administrators"} catch {Write-Host "Group add failed: $_"; exit 1}; try {Set-LocalUser -Name $user -PasswordNeverExpires $true; Write-Host "Password set to never expire"} catch {Write-Host "Password policy failed: $_"; exit 1}; try {$sid=(New-Object System.Security.Principal.NTAccount($user)).Translate([System.Security.Principal.SecurityIdentifier]).Value; secedit /export /cfg C:\secpol.cfg; Add-Content C:\secpol.cfg "`nSeInteractiveLogonRight = *$sid"; secedit /configure /db secedit.sdb /cfg C:\secpol.cfg /areas USER_RIGHTS; Write-Host "Policy updated"} catch {Write-Host "Policy update failed: $_"; exit 1}; try {gpupdate /force; Write-Host "Policy refreshed"} catch {Write-Host "Policy refresh failed: $_"}
+`
+
+### U-Local, Disable
+#### Replace USER - disables local user account so nobody can login to it
+`net user USER /active:NO`
+
+### U-Local, Set PW Never Expire
+#### Change "USER" - commonly for local admin passwords given to CEO's
+`#!PS
+Set-LocalUser -Name "USER" -PasswordNeverExpires $true
+`
+
+### U-Local, Unlock
+#### Replace USER - unlocks local user account
+`net user USER /active:YES`
 
