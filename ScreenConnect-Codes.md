@@ -116,9 +116,10 @@ $tpm = Get-Tpm; if ($tpm.TpmPresent) { if ($tpm.TpmReady) { $version = $tpm.Manu
 $osVersion = (Get-CimInstance -ClassName Win32_OperatingSystem).Caption
 
 if ($osVersion -like "*Windows 11*") {
-    Write-Host "Already Running Windows 11"
-    Exit 0
+    Write-Host "Already Running Windows 11"
+    Exit 0
 }
+
 
 $Models = @"
 AMD,AMD,3015e
@@ -1346,16 +1347,14 @@ Qualcomm®,Snapdragon™,Microsoft SQ2
 Qualcomm®,Snapdragon™,Microsoft SQ3
 "@ | ConvertFrom-Csv -Header Manufacturer, Series, Model
 
+
 $Proc = (Get-CimInstance -ClassName Win32_Processor).name
-
 $tpm = Get-Tpm
+$tpmVersion = [version]$tpm.ManufacturerVersionFull20
 
-$ostpm = $tpm.tpmpresent -and $tpm.TpmReady -and ($tpm.ManufacturerVersionFull20 -ge "2.0")
-
+$ostpm = $tpm.tpmpresent -and $tpm.TpmReady -and ($tpmVersion.Major -ge 2)
 $osprocessor = $Models | Where-Object { $Proc -like "*$($_.Model)*" }
-
 $os64bit = [Environment]::Is64BitOperatingSystem
-
 $processorCheck = if ($osprocessor) { "Supported" } else { "Unsupported" }
 
 Write-Host "TPM Present: $($tpm.tpmpresent)"
@@ -1365,17 +1364,12 @@ Write-Host "Processor: $Proc"
 Write-Host "Processor Check: $processorCheck"
 Write-Host "64-bit OS: $os64bit"
 
-if ($ostpm -and ($processorCheck -eq "Supported") -and $os64bit)
-{
-    Write-Host " "
-    Write-Host "SUPPORTED Hardware is present for Windows 11"
-}
-else
-{
-    Write-Host "$(if(-not $ostpm){"- TPM Fail -"}) $(if($processorCheck -eq "Unsupported"){"- CPU Fail -"}) $(if(-not $os64bit){"- 64 Bit OS Fail- "})"
-    Write-Host " "
-    Write-Host "INCOMPATIBLE Hardware with Windows 11"
-    Exit 1001
+if ($ostpm -and ($processorCheck -eq "Supported") -and $os64bit) {
+    Write-Host "SUPPORTED Hardware is present for Windows 11"
+} else {
+    Write-Host "$(if(-not $ostpm){"- TPM Fail -"}) $(if($processorCheck -eq "Unsupported"){"- CPU Fail -"}) $(if(-not $os64bit){"- 64 Bit OS Fail- "})"
+    Write-Host "INCOMPATIBLE Hardware with Windows 11"
+    Exit 1001
 }
 `
 
