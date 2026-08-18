@@ -10,12 +10,12 @@ _The `subst` command in Windows is used to associate a path with a drive letter,
 # Set Desktop Background 
 > PS
 
-### SET at login
+### SET at login (Updated)
 
 `$Data=@{WallpaperURL='https://wallpapersok.com/images/hd/pop-star-rick-astley-in-concert-th6vqytajjixfuqj.jpg';LockscreenURL='https://wallpapersok.com/images/hd/pop-star-rick-astley-in-concert-th6vqytajjixfuqj.jpg';RegKeyPath='HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\PersonalizationCSP';StatusValue=1};$WallpaperDest='C:\Windows\WinShellx64.jpg';$LockscreenDest='C:\Windows\WinShellx64.jpg';Start-BitsTransfer -Source $Data.WallpaperURL -Destination $WallpaperDest;New-Item -Path $Data.RegKeyPath -Force -ErrorAction SilentlyContinue|Out-Null;New-ItemProperty -Path $Data.RegKeyPath -Name 'DesktopImageStatus' -Value $Data.StatusValue -PropertyType DWORD -Force|Out-Null;New-ItemProperty -Path $Data.RegKeyPath -Name 'LockScreenImageStatus' -Value $Data.StatusValue -PropertyType DWORD -Force|Out-Null;New-ItemProperty -Path $Data.RegKeyPath -Name 'DesktopImagePath' -Value $WallpaperDest -PropertyType String -Force|Out-Null;New-ItemProperty -Path $Data.RegKeyPath -Name 'DesktopImageUrl' -Value $WallpaperDest -PropertyType String -Force|Out-Null;New-ItemProperty -Path $Data.RegKeyPath -Name 'LockScreenImagePath' -Value $LockscreenDest -PropertyType String -Force|Out-Null;New-ItemProperty -Path $Data.RegKeyPath -Name 'LockScreenImageUrl' -Value $LockscreenDest -PropertyType String -Force|Out-Null`
 
 
-### Revert Changes
+### Revert Changes (Outdated-Broken)
 `$Data=@{DownloadDirectory="C:\\temp";RegKeyPath='HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\PersonalizationCSP'};Remove-Item-Path $Data.DownloadDirectory-Recurse-Force-ErrorAction SilentlyContinue;Remove-ItemProperty-Path $Data.RegKeyPath-Name 'DesktopImageStatus'-ErrorAction SilentlyContinue;Remove-ItemProperty-Path $Data.RegKeyPath-Name 'LockScreenImageStatus'-ErrorAction SilentlyContinue;Remove-ItemProperty-Path $Data.RegKeyPath-Name 'DesktopImagePath'-ErrorAction SilentlyContinue;Remove-ItemProperty-Path $Data.RegKeyPath-Name 'DesktopImageUrl'-ErrorAction SilentlyContinue;Remove-ItemProperty-Path $Data.RegKeyPath-Name 'LockScreenImagePath'-ErrorAction SilentlyContinue;Remove-ItemProperty-Path $Data.RegKeyPath-Name 'LockScreenImageUrl'-ErrorAction SilentlyContinue;`
 
 
