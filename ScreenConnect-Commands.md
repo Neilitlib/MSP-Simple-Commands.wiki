@@ -12,8 +12,8 @@ DISM /Online /Cleanup-Image /StartComponentCleanup /ResetBase
 
 #### Disk, Free Space (C: & D:)
 ##### How much free space is left on drive C and D
-`
-#!ps
+
+`#!ps
 #timeout=90000
 $disk = Get-WmiObject Win32_LogicalDisk -Filter "DeviceID='C:'" | Select-Object Size, FreeSpace
 if ($disk) {
@@ -23,8 +23,6 @@ $percentFree = [math]::truncate(($disk.FreeSpace / $disk.Size) * 100)
 Write-Host ("C Drive has {0}GB free / {1}GB total ({2}% free)" -f $freeGB, $totalGB, $percentFree)
 }
 else { Write-Host "C Drive is absent" }
-
-
 $disk = Get-WmiObject Win32_LogicalDisk -Filter "DeviceID='D:'" | Select-Object Size, FreeSpace
 if ($disk -and $disk.Size) {
 $totalGB = [math]::truncate($disk.Size / 1GB)
@@ -32,8 +30,7 @@ $freeGB = [math]::truncate($disk.FreeSpace)
 $percentFree = [math]::truncate(($disk.FreeSpace / $disk.Size) * 100)
 Write-Host ("D Drive has {0}GB free / {1}GB total ({2}% free)" -f $freeGB, $totalGB, $percentFree)
 }
-else { Write-Host "D Drive is absent" }
-`
+else { Write-Host "D Drive is absent" }`
 
 #### Fix, Clear Edge/Chrome Cache
 ##### Kills chrome and edge, and clears browser cache only.
@@ -41,6 +38,7 @@ else { Write-Host "D Drive is absent" }
 #!PS
 Get-Process chrome,msedge,msedgewebview2 -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue; $excl=@('Public','Default','Default User','All Users','WDAGUtilityAccount'); $targets=@('Cache','Code Cache','GPUCache','Network\Cache','Service Worker\CacheStorage','Service Worker\Database'); Get-CimInstance Win32_UserProfile | ? { $_.Loaded -and $_.LocalPath -match '^C:\\Users\\' -and ($_.LocalPath.Split('\')[-1] -notin $excl) } | % { $u=$_.LocalPath; @('Google\Chrome','Microsoft\Edge') | % { $ud=Join-Path $u ("AppData\Local\{0}\User Data" -f $_); if (Test-Path $ud) { Get-ChildItem $ud -Directory -ErrorAction SilentlyContinue | % { $pf=$_.FullName; $targets | % { $p=Join-Path $pf $_; if (Test-Path $p) { Remove-Item $p -Recurse -Force -ErrorAction SilentlyContinue } } } } } }
 `
+
 
 #### Fix, Delete HELP! Contact Info
 ##### Because users can't type their own email or number correctly sometimes. They'll be re-prompted.
