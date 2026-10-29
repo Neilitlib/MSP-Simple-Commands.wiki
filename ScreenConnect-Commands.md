@@ -163,7 +163,7 @@ reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Terminal Server" /v
 `
 
 #### Set, Screens - Multiple
-##### Extends desktop to other screens, opens Display Settings, shows user message to drag screens if needed.
+_Extends desktop to other screens, opens Display Settings, shows user message to drag screens if needed._
 > #!PS
 $u=(Get-CimInstance Win32_ComputerSystem).UserName; schtasks /Create /TN "DisplaySwitchTemp" /SC ONCE /ST 23:59 /TR "DisplaySwitch.exe /extend" /RU "$u" /F; schtasks /Run /TN "DisplaySwitchTemp"; schtasks /Delete /TN "DisplaySwitchTemp" /F; start ms-settings:display; msg * "⚠ Display Layout May Need Adjustment ⚠
 >
@@ -171,15 +171,14 @@ $u=(Get-CimInstance Win32_ComputerSystem).UserName; schtasks /Create /TN "Displa
 
 
 #### Set, Screens - Primary Only
-##### Use only primary display, doesn't change layout, helps us avoid screen juggling during support
-`
-#!PS
-$SessionUser = (Get-CimInstance Win32_ComputerSystem).UserName
+_Use only primary display, doesn't change layout, helps us avoid screen juggling during support_
+>#!PS
+>$SessionUser = (Get-CimInstance Win32_ComputerSystem).UserName
+>
+>schtasks /Create /TN "DisplaySwitchTemp" /SC ONCE /ST 23:59 /TR "DisplaySwitch.exe /internal" /RU "$SessionUser" /F
+>schtasks /Run /TN "DisplaySwitchTemp"
+>schtasks /Delete /TN "DisplaySwitchTemp" /F
 
-schtasks /Create /TN "DisplaySwitchTemp" /SC ONCE /ST 23:59 /TR "DisplaySwitch.exe /internal" /RU "$SessionUser" /F
-schtasks /Run /TN "DisplaySwitchTemp"
-schtasks /Delete /TN "DisplaySwitchTemp" /F
-`
 
 #### Set, User Informed Reboot
 ##### Informs user on-screen of reboot in 10 minutes WITH additional on-screen reminders at the 5, 2, 1 minute marks.
