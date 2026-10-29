@@ -225,11 +225,10 @@ Get-Content C:\Windows\Logs\CBS\CBS.log -tail 10 -wait
 #### Status, Info - Hardware
 _Serial,HostName,User,Win Ver,TPM Ver,Free Space,Drive Size,Drive Type,NVMe,Total RAM,Num of RAM Sticks,RAM Part Numbers_
 
-`
-#!ps
-#timeout=90000
-$serialNumber=(Get-WmiObject Win32_BIOS).SerialNumber;$hostname=(Get-WmiObject Win32_ComputerSystem).Name;$cpu=Get-WmiObject Win32_Processor;$cpuManufacturer=$cpu.Manufacturer;$cpuName=$cpu.Name.Trim();$coreCount=($cpu|Measure-Object NumberOfCores -Sum).Sum;$threadCount=($cpu|Measure-Object NumberOfLogicalProcessors -Sum).Sum;$cpuSpeedGHz=[math]::Round(($cpu.MaxClockSpeed/1000),2);$loggedOnUser=(Get-WmiObject Win32_ComputerSystem).UserName;$totalRAM=[math]::ceiling((Get-WmiObject Win32_ComputerSystem).TotalPhysicalMemory/1GB);$totalRAM=([math]::ceiling($totalRAM/4)*4);$disk=Get-WmiObject Win32_LogicalDisk -Filter "DeviceID='C:'"|Select-Object Size,FreeSpace;$totalDriveSpace=[math]::truncate($disk.Size/1GB);$freeDriveSpace=[math]::truncate($disk.FreeSpace/1GB);$tpm=Get-Tpm;if($tpm.TpmPresent){if($tpm.TpmReady){$tpmVersion="2.0"}else{$tpmVersion="Not Ready"}}else{$tpmVersion="No TPM"};$os=Get-WmiObject Win32_OperatingSystem;$windowsVersion=$os.Caption;$windowsVersion=$windowsVersion -replace 'Microsoft ','';$physicalDisk=Get-PhysicalDisk;$mediaType=$physicalDisk.MediaType;$isNVMe=if($physicalDisk.Model -like "*NVMe*"){"NVMe"}else{"Non-NVMe"};$memoryModules=Get-WmiObject Win32_PhysicalMemory;$numModules=$memoryModules.Count;$partNumbers=$memoryModules | ForEach-Object {$_.PartNumber.Trim()};$partNumbersString=$partNumbers -join ",";Write-Host "Serial: $serialNumber`nHost: $hostname`nCPU: $cpuManufacturer $cpuName`nCores: $coreCount`nThreads: $threadCount`nSpeed: $cpuSpeedGHz GHz`nUser: $loggedOnUser`nOS: $windowsVersion`nTPM: $tpmVersion`nFree Space: $freeDriveSpace GB`nDisk Size: $totalDriveSpace GB`nStorage: $mediaType $isNVMe`nRAM: $totalRAM GB`nMemory Sticks: $numModules`nPart Numbers: $partNumbersString"
-`
+> #!ps
+> #timeout=90000
+> $serialNumber=(Get-WmiObject Win32_BIOS).SerialNumber;$hostname=(Get-WmiObject Win32_ComputerSystem).Name;$cpu=Get-WmiObject Win32_Processor;$cpuManufacturer=$cpu.Manufacturer;$cpuName=$cpu.Name.Trim();$coreCount=($cpu|Measure-Object NumberOfCores -Sum).Sum;$threadCount=($cpu|Measure-Object NumberOfLogicalProcessors -Sum).Sum;$cpuSpeedGHz=[math]::Round(($cpu.MaxClockSpeed/1000),2);$loggedOnUser=(Get-WmiObject Win32_ComputerSystem).UserName;$totalRAM=[math]::ceiling((Get-WmiObject Win32_ComputerSystem).TotalPhysicalMemory/1GB);$totalRAM=([math]::ceiling($totalRAM/4)*4);$disk=Get-WmiObject Win32_LogicalDisk -Filter "DeviceID='C:'"|Select-Object Size,FreeSpace;$totalDriveSpace=[math]::truncate($disk.Size/1GB);$freeDriveSpace=[math]::truncate($disk.FreeSpace/1GB);$tpm=Get-Tpm;if($tpm.TpmPresent){if($tpm.TpmReady){$tpmVersion="2.0"}else{$tpmVersion="Not Ready"}}else{$tpmVersion="No TPM"};$os=Get-WmiObject Win32_OperatingSystem;$windowsVersion=$os.Caption;$windowsVersion=$windowsVersion -replace 'Microsoft ','';$physicalDisk=Get-PhysicalDisk;$mediaType=$physicalDisk.MediaType;$isNVMe=if($physicalDisk.Model -like "*NVMe*"){"NVMe"}else{"Non-NVMe"};$memoryModules=Get-WmiObject Win32_PhysicalMemory;$numModules=$memoryModules.Count;$partNumbers=$memoryModules | ForEach-Object {$_.PartNumber.Trim()};$partNumbersString=$partNumbers -join ",";Write-Host "Serial: $serialNumber`nHost: $hostname`nCPU: $cpuManufacturer $cpuName`nCores: $coreCount`nThreads: $threadCount`nSpeed: $cpuSpeedGHz GHz`nUser: $loggedOnUser`nOS: $windowsVersion`nTPM: $tpmVersion`nFree Space: $freeDriveSpace GB`nDisk Size: $totalDriveSpace GB`nStorage: $mediaType $isNVMe`nRAM: $totalRAM GB`nMemory Sticks: $numModules`nPart Numbers: $partNumbersString"
+
 
 #### Status, Info - Software
 _Name,Version,Location_
@@ -280,36 +279,6 @@ _Run in PowerShell during Remote Session - Debloat and Win Feature Managment too
 
 `
 iwr -useb https://christitus.com/win | iex
-`
-
-#### U-AD, *Bulk AD Pw Reset
-_Multi-Step - Most commonly used for ZenMed - Changes the password for all users in a specific folder (OU)_
-
-
-`
-#POWERSHELL
-#USE IN BACKSTAGE OR REMOTE DESKTOP
-#MULTIPLE STEPS
-#Each step, you copy and paste, and hit enter
-#Sets a STATIC PW, does NOT PROMPT to change on login
-
-# Step 1: Import AD module
-Import-Module ActiveDirectory
-
-# Step 2: List all Organizational Units - Names (left), OU Paths (right)
-Get-ADOrganizationalUnit -Filter * | Select Name, DistinguishedName
-
-# Step 3: Set target OU path - used zenmed as an example
-$OUPath = "OU=ZenMed,OU=Users,OU=MyBusiness,DC=MUCC,DC=Local"
-
-# Step 4: Show users in target OU - mostly for confirmation
-Get-ADUser -Filter * -SearchBase $OUPath | Select SamAccountName, Name
-
-# Step 5: Define new password
-$NewPassword = ConvertTo-SecureString "nEWpASSWORD" -AsPlainText -Force
-
-# Step 6: Reset passwords for all users in OU
-Get-ADUser -Filter * -SearchBase $OUPath | ForEach-Object { Set-ADAccountPassword -Identity $_-NewPassword $NewPassword -Reset; Set-ADUser -Identity $_-ChangePasswordAtLogon $false; Write-Host "Password reset for $($_.SamAccountName)" }
 `
 
 #### U-AD, Disable
