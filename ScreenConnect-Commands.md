@@ -164,12 +164,11 @@ reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Terminal Server" /v
 
 #### Set, Screens - Multiple
 ##### Extends desktop to other screens, opens Display Settings, shows user message to drag screens if needed.
-`
-#!PS
+> #!PS
 $u=(Get-CimInstance Win32_ComputerSystem).UserName; schtasks /Create /TN "DisplaySwitchTemp" /SC ONCE /ST 23:59 /TR "DisplaySwitch.exe /extend" /RU "$u" /F; schtasks /Run /TN "DisplaySwitchTemp"; schtasks /Delete /TN "DisplaySwitchTemp" /F; start ms-settings:display; msg * "⚠ Display Layout May Need Adjustment ⚠
+>
+>If your monitors are not arranged correctly, drag the numbered monitor boxes to match their physical positions, then click Apply."
 
-If your monitors are not arranged correctly, drag the numbered monitor boxes to match their physical positions, then click Apply."
-`
 
 #### Set, Screens - Primary Only
 ##### Use only primary display, doesn't change layout, helps us avoid screen juggling during support
