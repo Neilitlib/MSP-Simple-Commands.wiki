@@ -1,0 +1,27 @@
+Multi-Step - Most commonly used for ZenMed - Changes the password for all users in a specific folder (OU)
+
+-----
+
+#POWERSHELL
+#USE IN BACKSTAGE OR REMOTE DESKTOP
+#MULTIPLE STEPS
+#Each step, you copy and paste, and hit enter
+#Sets a STATIC PW, does NOT PROMPT to change on login
+
+# Step 1: Import AD module
+Import-Module ActiveDirectory
+
+# Step 2: List all Organizational Units - Names (left), OU Paths (right)
+Get-ADOrganizationalUnit -Filter * | Select Name, DistinguishedName
+
+# Step 3: Set target OU path - used zenmed as an example
+$OUPath = "OU=ZenMed,OU=Users,OU=MyBusiness,DC=MUCC,DC=Local"
+
+# Step 4: Show users in target OU - mostly for confirmation
+Get-ADUser -Filter * -SearchBase $OUPath | Select SamAccountName, Name
+
+# Step 5: Define new password
+$NewPassword = ConvertTo-SecureString "nEWpASSWORD" -AsPlainText -Force
+
+# Step 6: Reset passwords for all users in OU
+Get-ADUser -Filter * -SearchBase $OUPath | ForEach-Object { Set-ADAccountPassword -Identity $_-NewPassword $NewPassword -Reset; Set-ADUser -Identity $_-ChangePasswordAtLogon $false; Write-Host "Password reset for $($_.SamAccountName)" }
