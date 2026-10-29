@@ -205,19 +205,15 @@ _Use only primary display, doesn't change layout, helps us avoid screen juggling
 #### Set, User Informed Reboot
 _Informs user on-screen of reboot in 10 minutes WITH additional on-screen reminders at the 5, 2, 1 minute marks._
 
-`
-#!PS
-shutdown /r /t 600 /c "Your computer will restart in 10 minutes. Please save your work. You may restart sooner if you prefer."
+> #!PS
+> shutdown /r /t 600 /c "Your computer will restart in 10 minutes. Please save your work. You may restart sooner if you prefer."
+> Start-Sleep -Seconds 300
+> msg * "Reminder: Your computer will restart in 5 minutes. You may restart sooner if you prefer."
+> Start-Sleep -Seconds 180
+> msg * "Reminder: Your computer will restart in 2 minutes. You may restart sooner if you prefer."
+> Start-Sleep -Seconds 60
+> msg * "Reminder: Your computer will restart in 1 minute."
 
-Start-Sleep -Seconds 300
-msg * "Reminder: Your computer will restart in 5 minutes. You may restart sooner if you prefer."
-
-Start-Sleep -Seconds 180
-msg * "Reminder: Your computer will restart in 2 minutes. You may restart sooner if you prefer."
-
-Start-Sleep -Seconds 60
-msg * "Reminder: Your computer will restart in 1 minute."
-`
 
 #### Status, DISM/SFC Live Details
 _Run In BACKSTAGE Powershell, Live view, useful for monitoring DISM and SFC progress and stalls_
